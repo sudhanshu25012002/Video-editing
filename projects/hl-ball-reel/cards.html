@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0}body{width:1080px;height:1920px;overflow:hidden}
+.c{position:relative;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.t{font-family:'Inter Display','Inter',sans-serif;font-weight:700;letter-spacing:-.045em;white-space:nowrap;line-height:1}
+</style></head><body><div class="c" id="c"><div class="t" id="t"></div><img id="lg" style="display:none;width:96px;height:96px;border-radius:26px;margin-top:70px"></div>
+<script>
+window.card = (text, dark, logo) => {
+  const c = document.getElementById('c'), t = document.getElementById('t'), lg = document.getElementById('lg');
+  c.style.background = dark ? '#5A17E6' : '#F3ECDF'; t.style.color = dark ? '#F3ECDF' : '#5A17E6'; t.textContent = text;
+  t.style.fontSize = '100px'; const w = t.getBoundingClientRect().width; t.style.fontSize = (100 * 0.86 * 1080 / w).toFixed(1) + 'px';
+  lg.style.display = logo ? 'block' : 'none'; lg.src = 'data:image/png;base64,HELIOSB64';
+};
+</script></body></html>

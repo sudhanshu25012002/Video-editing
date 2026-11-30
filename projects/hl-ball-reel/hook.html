@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="three.min.js"></script></head><body>
+<script>
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#d9c7ad');
+
+// ---------- deterministic noise ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const G = 256, grid = Array.from({ length: G * G }, rnd);
+const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, s = t => t * t * (3 - 2 * t);
+  const g = (a, b) => grid[((a % G + G) % G) * G + ((b % G + G) % G)];
+  const a = g(xi, yi), b = g(xi + 1, yi), c = g(xi, yi + 1), d = g(xi + 1, yi + 1);
+  return a + (b - a) * s(xf) + (c - a) * s(yf) + (a - b - c + d) * s(xf) * s(yf); };
+const fbm = (x, y) => { let v = 0, a = .5, f = 1; for (let i = 0; i < 5; i++) { v += a * vn(x * f, y * f); f *= 2; a *= .5; } return v; };
+
+// ---------- marble texture ----------
+function marble() { const c = document.createElement('canvas'); c.width = 512; c.height = 2048; const x = c.getContext('2d'); const im = x.createImageData(512, 2048);
+  for (let j = 0; j < 2048; j++) for (let i = 0; i < 512; i++) {
+    const n = fbm(i / 90, j / 90), v = Math.abs(Math.sin((i / 60 + j / 260 + n * 5.5))), vein = Math.pow(1 - v, 14);
+    const sp = fbm(i / 6, j / 6); const base = 226 + sp * 22 - vein * 70 - n * 10;
+    const k = (j * 512 + i) * 4; im.data[k] = base + 4; im.data[k + 1] = base + 1; im.data[k + 2] = base - 6; im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
+// ---------- wood floor ----------
+function wood() { const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const x = c.getContext('2d');
+  const pw = 128; for (let col = 0; col < 8; col++) { let y = -rnd() * 600; while (y < 2048) { const L = 500 + rnd() * 700, hue = 24 + rnd() * 7, l = 30 + rnd() * 12;
+      x.fillStyle = `hsl(${hue},58%,${l}%)`; x.fillRect(col * pw, y, pw, L);
+      for (let g = 0; g < 26; g++) { x.strokeStyle = `hsla(${hue - 6},70%,${l - 12 - rnd() * 8}%,${0.15 + rnd() * 0.25})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); const gx = col * pw + rnd() * pw; x.moveTo(gx, y); x.bezierCurveTo(gx + rnd() * 10 - 5, y + L * .3, gx + rnd() * 10 - 5, y + L * .6, gx + rnd() * 8 - 4, y + L); x.stroke(); }
+      x.fillStyle = 'rgba(40,18,6,.55)'; x.fillRect(col * pw, y, pw, 3); y += L; }
+    x.fillStyle = 'rgba(40,18,6,.5)'; x.fillRect(col * pw, 0, 3, 2048); }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3.2, 3.2); t.anisotropy = 8; return t; }
+
+// ---------- ball texture with HeliosLabs logo ----------
+const logo = new Image(); logo.src = 'data:image/png;base64,HELIOSB64';
+function ballTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#6a2bf0'); g.addColorStop(1, '#5212d6'); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  // logo artwork is braces on purple square: crop centre so only glyph shows
+  for (const u of [256, 768]) x.drawImage(logo, 60, 60, 392, 392, u - 120, 256 - 120, 240, 240);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
+let ball, slabGroup, cam, ready = false;
+const SL = 9.5, SW = 1.7, TH = 0.16, R = 0.2, SLOPE = 0.085, YAW = -0.42;
+logo.onload = () => {
+  // floor
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: wood(), roughness: .55, metalness: 0 }));
+  floor.rotation.x = -Math.PI / 2; floor.rotation.z = 0.08; floor.receiveShadow = true; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 8), new THREE.MeshStandardMaterial({ color: '#ece7df', roughness: .9 })); wall.position.set(0, 4, -8.5); wall.receiveShadow = true; scene.add(wall);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(40, .22, .06), new THREE.MeshStandardMaterial({ color: '#f4f1ec', roughness: .6 })); base.position.set(0, .11, -8.45); scene.add(base);
+  // slab (tilted counter): group pivots so the far end is higher
+  slabGroup = new THREE.Group(); scene.add(slabGroup); slabGroup.rotation.y = YAW; slabGroup.position.set(0.15, 0.95, -1.2);
+  const tilt = new THREE.Group(); tilt.rotation.x = SLOPE; slabGroup.add(tilt);
+  const mt = marble(); const side = new THREE.MeshStandardMaterial({ color: '#cfc6b8', roughness: .5 });
+  const top = new THREE.MeshPhysicalMaterial({ map: mt, roughness: .22, clearcoat: .6, clearcoatRoughness: .25 });
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(SW, TH, SL), [side, side, top, side, side, side]); slab.castShadow = slab.receiveShadow = true; tilt.add(slab);
+  // dark legs like a folding table
+  const legM = new THREE.MeshStandardMaterial({ color: '#1c1a1a', roughness: .4, metalness: .6 });
+  for (const [lx, lz] of [[-.7, 3.9], [.7, 3.9], [-.7, -3.9], [.7, -3.9]]) { const h = 0.95 + Math.sin(SLOPE) * -lz; const leg = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, h, 12), legM); leg.position.set(lx, -h / 2 - TH / 2, lz); leg.castShadow = true; tilt.add(leg); }
+  // ball
+  ball = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), new THREE.MeshPhysicalMaterial({ map: ballTex(), roughness: .28, clearcoat: 1, clearcoatRoughness: .08 }));
+  ball.castShadow = true; tilt.add(ball);
+  // lights
+  scene.add(new THREE.HemisphereLight('#fff6e8', '#7a5232', .75));
+  const sun = new THREE.DirectionalLight('#fff2df', 1.6); sun.position.set(-4, 9, 3); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -9, near: 1, far: 30 }); sun.shadow.radius = 6; sun.shadow.bias = -0.0004; scene.add(sun);
+  const fill = new THREE.PointLight('#ffe9d0', .35, 30); fill.position.set(3, 5, 6); scene.add(fill);
+  // camera: handheld-ish look down the counter
+  cam = new THREE.PerspectiveCamera(52, W / H, .05, 100); scene.add(cam);
+  ready = true;
+};
+
+// ---------- animation: t in seconds, 0..2.1 ----------
+const T = 2.1, START = -3.55, END = 2.5;
+window.render = (t) => {
+  // gentle push then gravity: s = v0 t + 1/2 a t^2
+  const v0 = 0.9, a = 2 * ((END - START) - v0 * T) / (T * T);
+  const s = Math.min(END - START, v0 * t + 0.5 * a * t * t);
+  const z = START + s; ball.position.set(0.05 * Math.sin(t * 2.2), TH / 2 + R, z);
+  ball.rotation.set(s / R, 0, 0);
+  // camera handheld drift
+  const ht = t + 0.3; cam.position.set(1.05 + 0.03 * Math.sin(ht * 1.7), 4.25 + 0.025 * Math.sin(ht * 2.3), 4.6 + 0.03 * Math.cos(ht * 1.3));
+  cam.lookAt(-0.35 + 0.02 * Math.sin(ht * 1.1), 0.55, -1.6);
+  renderer.render(scene, cam);
+};
+window.isReady = () => ready;
+</script></body></html>
