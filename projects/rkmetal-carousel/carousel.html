@@ -26,7 +26,7 @@
   .chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 20px; background: var(--card); box-shadow: 0 14px 34px rgba(28,23,38,0.14), 0 0 0 2px var(--line); font-weight: 800; font-size: 24px; white-space: nowrap; }
   .dot { width: 34px; height: 34px; border-radius: 17px; background: var(--pur); color: #fff; font-size: 18px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .pin { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 20px; background: var(--pur); color: #fff; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 7px rgba(90,23,230,0.22); }
-  .foot { position: absolute; left: 70px; right: 70px; bottom: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 700; color: var(--mut); }
+  .foot { z-index: 6; position: absolute; left: 70px; right: 70px; bottom: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 700; color: var(--mut); }
   .foot b { color: var(--ink); }
   .swipe { color: var(--pur); font-weight: 800; }
   .stat { position: absolute; padding: 22px 26px; border-radius: 22px; background: var(--card); box-shadow: 0 14px 34px rgba(28,23,38,0.12), 0 0 0 2px var(--line); }
@@ -36,23 +36,23 @@
 <!-- 1 cover -->
 <section class="slide" id="s1">
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">01 / 06</div></div>
-  <div class="kick">CLIENT SPOTLIGHT · R K METAL</div>
+  <div class="kick">CLIENT PORTFOLIO · PROOF OF WORK</div>
   <h1>A website as solid<br>as <span class="cu">their metal.</span></h1>
-  <div class="sub" style="top:410px">Copper & non-ferrous metals manufacturer · Ludhiana, Punjab</div>
+  <div class="sub" style="top:410px">Client: <b style="color:var(--ink)">R K Metal</b> · Copper &amp; non-ferrous metals, Ludhiana</div>
   <div class="browser" style="left:70px;top:500px;width:300px;height:780px"><div class="bar" style="height:32px;padding-left:12px;gap:6px"><i style="background:#ff5f57;width:9px;height:9px"></i><i style="background:#febc2e;width:9px;height:9px"></i><i style="background:#28c840;width:9px;height:9px"></i></div><div style="height:748px;overflow:hidden"><img src="shots/desk_strip.jpg" style="width:300px;transform:scale(0.66);transform-origin:50% 0"></div></div>
-  <div class="browser" style="left:405px;top:520px;width:605px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in</div></div><img src="shots/desk_top.jpg"></div>
-  <div class="phone" style="left:800px;top:820px;width:210px"><div class="scr"><div class="isl" style="width:62px;height:18px;margin-left:-31px;top:7px"></div><img src="shots/mob_top.jpg"></div></div>
-  <div class="chip" style="left:405px;top:940px"><span class="dot">✓</span>Homepage</div>
-  <div class="chip" style="left:405px;top:1025px"><span class="dot">✓</span>Products & specs</div>
-  <div class="chip" style="left:405px;top:1110px"><span class="dot">✓</span>Certificates & process</div>
-  <div class="chip" style="left:405px;top:1195px"><span class="dot">✓</span>Mobile-ready</div>
-  <div class="foot" style="bottom:28px"><span></span><span class="swipe">Swipe →</span></div>
+  <div class="browser" style="left:405px;top:520px;width:605px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in</div><span style="margin-left:10px;background:#18a957;color:#fff;font-size:13px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:12px">● LIVE</span></div><img src="shots/desk_top.jpg"></div>
+  <div class="iph" data-a="805,800,rk_home,0,1,210"></div>
+  <div class="chip" style="left:405px;top:940px"><span class="dot">✓</span>B2B manufacturer</div>
+  <div class="chip" style="left:405px;top:1025px"><span class="dot">✓</span>Design + development</div>
+  <div class="chip" style="left:405px;top:1110px"><span class="dot">✓</span>Desktop + mobile</div>
+  <div class="chip" style="left:405px;top:1195px"><span class="dot" style="background:#18a957">●</span>Live at rkmetal.in</div>
+  <div class="foot" style="bottom:28px"><span>Built by <b>HeliosLabs</b></span><span class="swipe">Swipe →</span></div>
 </section>
 
 <!-- 2 homepage -->
 <section class="slide" id="s2">
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">02 / 06</div></div>
-  <div class="kick">HOMEPAGE</div>
+  <div class="kick">CASE STUDY · HOMEPAGE</div>
   <h1>Clear message.<br><span class="p">Instant trust.</span></h1>
   <div class="browser" style="left:60px;top:430px;width:960px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in</div></div>
     <div style="position:relative"><img src="shots/desk_top.jpg"><div class="pin" style="left:120px;top:200px">1</div><div class="pin" style="left:62px;top:478px">2</div><div class="pin" style="left:62px;top:585px">3</div><div class="pin" style="left:900px;top:160px">4</div></div></div>
@@ -61,46 +61,46 @@
   <div class="chip" style="left:648px;top:1085px"><span class="dot">3</span>Trust stats</div>
   <div class="chip" style="left:60px;top:1170px"><span class="dot">4</span>Real product photos</div>
   <div class="chip" style="left:400px;top:1170px"><span class="dot">✓</span>ISO & CE badge up top</div>
-  <div class="foot"><span></span><span class="swipe">Swipe →</span></div>
+  <div class="foot"><span>Client work · <b>rkmetal.in</b></span><span class="swipe">Swipe →</span></div>
 </section>
 
 <!-- 3 products -->
 <section class="slide" id="s3">
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">03 / 06</div></div>
-  <div class="kick">PRODUCTS & SPECIFICATIONS</div>
+  <div class="kick">CASE STUDY · PRODUCT PAGES</div>
   <h1>Every product.<br><span class="p">Every spec.</span></h1>
   <div class="browser" style="left:60px;top:430px;width:620px;transform:rotate(-2deg)"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/#products</div></div><div style="height:640px;overflow:hidden"><img src="shots/c_home_prod.jpg"></div></div>
   <div class="browser" style="left:330px;top:780px;width:690px;transform:rotate(1.5deg)"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/products</div></div><img src="shots/c_prod_card.jpg"></div>
   <div class="chip" style="left:720px;top:480px"><span class="dot">✓</span>6 product lines</div>
   <div class="chip" style="left:720px;top:565px"><span class="dot">✓</span>Purity & composition</div>
   <div class="chip" style="left:720px;top:650px"><span class="dot">✓</span>Enquire on every card</div>
-  <div class="foot"><span></span><span class="swipe">Swipe →</span></div>
+  <div class="foot"><span>Client work · <b>rkmetal.in</b></span><span class="swipe">Swipe →</span></div>
 </section>
 
 <!-- 4 trust -->
 <section class="slide" id="s4">
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">04 / 06</div></div>
-  <div class="kick">BUILT FOR B2B TRUST</div>
+  <div class="kick">CASE STUDY · B2B TRUST</div>
   <h1>Certificates, process<br>& <span class="p">quality — on show.</span></h1>
   <div class="browser" style="left:60px;top:430px;width:960px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/about</div></div><img src="shots/c_about_cert.jpg"></div>
   <div class="browser" style="left:60px;top:830px;width:600px;transform:rotate(-1.5deg)"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/process</div></div><div style="height:300px;overflow:hidden"><img src="shots/process_top.jpg"></div></div>
-  <div class="browser" style="left:440px;top:930px;width:580px;transform:rotate(2deg)"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/about</div></div><img src="shots/c_about_fac.jpg"></div>
+  <div class="browser" style="left:440px;top:900px;width:580px;transform:rotate(2deg)"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 rkmetal.in/about</div></div><img src="shots/c_about_fac.jpg"></div>
   <div class="chip" style="left:60px;top:1195px"><span class="dot">✓</span>Downloadable ISO & CE PDFs</div>
-  <div class="foot"><span></span><span class="swipe">Swipe →</span></div>
+  <div class="foot"><span>Client work · <b>rkmetal.in</b></span><span class="swipe">Swipe →</span></div>
 </section>
 
 <!-- 5 mobile -->
 <section class="slide" id="s5">
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">05 / 06</div></div>
-  <div class="kick">MOBILE VERSION</div>
+  <div class="kick">CASE STUDY · MOBILE</div>
   <h1>Perfect on every<br><span class="p">buyer’s phone.</span></h1>
-  <div class="phone" style="left:60px;top:500px;width:290px;transform:rotate(-5deg)"><div class="scr"><div class="isl"></div><img src="shots/mob_top.jpg"></div></div>
-  <div class="phone" style="left:395px;top:450px;width:290px;z-index:2"><div class="scr"><div class="isl"></div><img src="shots/mob_1.jpg"></div></div>
-  <div class="phone" style="left:730px;top:500px;width:290px;transform:rotate(5deg)"><div class="scr"><div class="isl"></div><img src="shots/mob_3.jpg"></div></div>
+  <div class="iph" data-a="62,490,rk_home,-5,1,290"></div>
+  <div class="iph" data-a="395,450,rk_range,0,1,290" data-z="2"></div>
+  <div class="iph" data-a="728,490,rk_card,5,1,290"></div>
   <div class="chip" style="left:90px;top:1140px;z-index:3"><span class="dot">✓</span>One-tap quote</div>
   <div class="chip" style="left:390px;top:1140px;z-index:3"><span class="dot">✓</span>WhatsApp button</div>
   <div class="chip" style="left:715px;top:1140px;z-index:3"><span class="dot">✓</span>Fast & clean</div>
-  <div class="foot"><span></span><span class="swipe">Swipe →</span></div>
+  <div class="foot"><span>Client work · <b>rkmetal.in</b></span><span class="swipe">Swipe →</span></div>
 </section>
 
 <!-- 6 CTA -->
@@ -108,10 +108,37 @@
   <div class="top"><img src="data:image/png;base64,LOGO"><div class="brand">HeliosLabs</div><div class="num">06 / 06</div></div>
   <div class="a" style="left:140px;top:120px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle, rgba(90,23,230,0.17), rgba(90,23,230,0) 65%)"></div>
   <img class="a" src="data:image/png;base64,LOGO" style="left:430px;top:230px;width:220px;height:220px;filter:drop-shadow(0 26px 40px rgba(90,23,230,0.35))">
-  <div class="a" style="left:0;top:520px;width:1080px;text-align:center;font-size:80px;font-weight:800;letter-spacing:-0.045em;line-height:1.04">Want a website like this<br>for <span class="p">your business?</span></div>
-  <div class="a" style="left:0;top:720px;width:1080px;text-align:center;font-size:30px;font-weight:500;color:#6a6270">From manufacturers to retail brands — we design & build it.</div>
+  <div class="a" style="left:0;top:520px;width:1080px;text-align:center;font-size:80px;font-weight:800;letter-spacing:-0.045em;line-height:1.04">Your business<br>could be <span class="p">next.</span></div>
+  <div class="a" style="left:0;top:720px;width:1080px;text-align:center;font-size:30px;font-weight:500;color:#6a6270">Want a website like R K Metal’s? We design, build &amp; launch it.</div>
   <div class="a" style="left:170px;top:810px;width:740px;height:118px;border-radius:59px;background:var(--pur);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;box-shadow:0 26px 60px rgba(90,23,230,0.38)">DM us “WEBSITE” 💬</div>
   <div class="a" style="left:0;top:1000px;width:1080px;display:flex;justify-content:center;gap:16px"><div class="chip" style="position:relative">Websites</div><div class="chip" style="position:relative">Mobile Apps</div><div class="chip" style="position:relative;background:#E7DFF6;color:var(--pur)">Custom Software</div></div>
   <div class="a" style="left:0;top:1150px;width:1080px;text-align:center;font-size:24px;font-weight:700;color:var(--mut)">See it live · <span style="color:var(--ink)">rkmetal.in</span></div>
 </section>
-</body></html>
+<script>
+// iPhone 17/18 Pro screen (402x874pt) — screen UI only, no hardware frame
+const IOS = { rk_home: ['rk_i_home', '#ffffff', 0, 'rkmetal.in'], rk_range: ['rk_i_range', '#ffffff', 0, 'rkmetal.in'], rk_card: ['rk_i_card', '#ffffff', 0, 'rkmetal.in'], st_m_home: ['st_i_home', '#f8d486', 0, 'store.helioslabs.in'], st_m_best: ['st_i_best', '#fdf8ee', 0, 'store.helioslabs.in'], sh_m_home: ['sh_i_home', '#09090b', 1, 'shop.helioslabs.in'] };
+const phone = (x, y, key, r = 0, s = 1, W = 300) => {
+  const [img, bg, dark, url] = IOS[key]; k = W / 402, H = Math.round(874 * k), p = v => (v * k).toFixed(2) + 'px';
+  const fg = dark ? '#fff' : '#000';
+  const sig = `<svg width="${p(19)}" height="${p(12)}" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1" fill="${fg}"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1" fill="${fg}"/><rect x="10" y="3" width="3.2" height="9" rx="1" fill="${fg}"/><rect x="15" y="0" width="3.2" height="12" rx="1" fill="${fg}"/></svg>`;
+  const wifi = `<svg width="${p(17)}" height="${p(12)}" viewBox="0 0 17 12"><path d="M8.5 2.3c2.6 0 4.9 1 6.6 2.6l1.2-1.2C14.3 1.7 11.5.5 8.5.5S2.7 1.7.7 3.7l1.2 1.2C3.6 3.3 5.9 2.3 8.5 2.3z" fill="${fg}"/><path d="M8.5 5.9c1.6 0 3.1.6 4.1 1.6l1.2-1.2C12.4 4.9 10.5 4.1 8.5 4.1S4.6 4.9 3.2 6.3l1.2 1.2c1.1-1 2.5-1.6 4.1-1.6z" fill="${fg}"/><path d="M8.5 9.4c.6 0 1.2.2 1.6.6l-1.6 1.7-1.6-1.7c.4-.4 1-.6 1.6-.6z" fill="${fg}"/></svg>`;
+  const bat = `<svg width="${p(27)}" height="${p(13)}" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="${fg}" stroke-opacity=".38"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="${fg}"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="${fg}" fill-opacity=".45"/></svg>`;
+  return `<div class="a" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;transform:rotate(${r}deg) scale(${s});border-radius:${p(62)};overflow:hidden;background:${bg};
+    box-shadow:0 40px 70px -28px rgba(30,10,60,.55),0 0 0 1px rgba(0,0,0,.08)">
+   <div style="position:absolute;left:0;right:0;top:${p(62)};bottom:0;background:url(shots/${img}.png) top center/100% auto no-repeat"></div>
+   <div style="position:absolute;left:0;right:0;top:0;height:${p(62)};background:${bg}"></div>
+   <div style="position:absolute;left:${p(51)};top:${p(19)};font:600 ${p(17)}/${p(22)} 'Inter',sans-serif;letter-spacing:-.01em;color:${fg}">9:41</div>
+   <div style="position:absolute;left:50%;top:${p(11)};width:${p(125)};height:${p(37)};margin-left:${p(-62.5)};border-radius:${p(20)};background:#000"></div>
+   <div style="position:absolute;right:${p(30)};top:${p(23)};display:flex;align-items:center;gap:${p(6)}">${sig}${wifi}${bat}</div>
+   <div style="position:absolute;left:${p(14)};right:${p(14)};bottom:${p(30)};height:${p(50)};display:flex;align-items:center;gap:${p(8)}">
+     <div style="width:${p(50)};height:${p(50)};border-radius:50%;background:rgba(250,250,252,.82);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;font:500 ${p(26)} 'Inter';color:#111;flex:none">‹</div>
+     <div style="flex:1;height:${p(50)};border-radius:${p(25)};background:rgba(250,250,252,.82);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:${p(6)};font:500 ${p(15)} 'Inter';color:#111">
+       <svg width="${p(10)}" height="${p(13)}" viewBox="0 0 10 13"><rect x="0" y="5.5" width="10" height="7.5" rx="1.6" fill="#111"/><path d="M2.3 5.6V3.9a2.7 2.7 0 0 1 5.4 0v1.7" fill="none" stroke="#111" stroke-width="1.4"/></svg>${url}</div>
+     <div style="width:${p(50)};height:${p(50)};border-radius:50%;background:rgba(250,250,252,.82);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;font:700 ${p(18)} 'Inter';color:#111;flex:none;letter-spacing:.05em">···</div>
+   </div>
+   <div style="position:absolute;left:50%;bottom:${p(8)};width:${p(139)};height:${p(5)};margin-left:${p(-69.5)};border-radius:3px;background:${dark ? '#fff' : '#000'}"></div>
+  </div>`;
+};
+
+document.querySelectorAll(".iph").forEach(e=>{const a=e.dataset.a.split(",");const h=phone(+a[0],+a[1],a[2],+a[3],+a[4],+a[5]);const t=document.createElement("div");t.innerHTML=h;const n=t.firstElementChild;if(e.dataset.z)n.style.zIndex=e.dataset.z;e.replaceWith(n);});
+</script></body></html>
