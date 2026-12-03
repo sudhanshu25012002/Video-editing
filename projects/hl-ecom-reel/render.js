@@ -14,7 +14,7 @@ fs.writeFileSync(path.join(tmp, 'page.html'), html);
   let times;
   const outDir = path.join(tmp, mode === 'beats' ? 'beats' : 'frames'); fs.mkdirSync(outDir, { recursive: true });
   if (mode === 'beats') times = Array.from({ length: D * 2 }, (_, i) => i * 0.5 + 0.4); // just after each beat
-  else times = Array.from({ length: D * 180 }, (_, i) => i / 180); // 60fps x 3 subframes
+  else const SUB = +(process.env.SUB || 3); times = Array.from({ length: Math.round(D * 60 * SUB) }, (_, i) => i / (60 * SUB)); // 60fps x 3 subframes
   const FROM = +(process.env.FROM || 0);
   const pages = [page0];
   for (let i = 1; i < N; i++) { const p = await browser.newPage({ viewport: { width: VW, height: VH } }); await p.goto('file://' + path.join(tmp, 'page.html') + HASH); pages.push(p); }
