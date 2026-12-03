@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #F3ECDF; overflow: hidden; }
+  body { width: 1080px; height: 1920px; font-family: 'Inter', sans-serif; color: #1C1726; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .a { position: absolute; }
+  .scene { position: absolute; inset: 0; display: none; background: #F3ECDF; background-image: radial-gradient(rgba(90,23,230,0.07) 2.5px, transparent 2.5px); background-size: 44px 44px; }
+  .hd { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -0.045em; white-space: nowrap; line-height: 1.04; }
+  .sm { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 600; color: #8A8172; white-space: nowrap; }
+  .pur { color: #5A17E6; } .red { color: #E5354F; }
+  .card { position: absolute; background: #FFFDF8; border-radius: 30px; box-shadow: 0 30px 70px rgba(28,23,38,0.12), 0 0 0 2px #E2D8C6; }
+  .tile { position: absolute; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .bub { position: absolute; padding: 22px 30px; border-radius: 30px 30px 30px 8px; font-size: 38px; font-weight: 700; white-space: nowrap; background: #FFFDF8; box-shadow: 0 14px 34px rgba(28,23,38,0.15); }
+  .ck { width: 44px; height: 44px; border-radius: 22px; background: #5A17E6; color: #fff; font-size: 26px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 28px; border-radius: 24px; background: #FFFDF8; box-shadow: 0 16px 40px rgba(28,23,38,0.13), 0 0 0 2px #E2D8C6; font-weight: 800; font-size: 34px; white-space: nowrap; }
+  #logoTL { position: absolute; left: 50px; top: 60px; display: flex; align-items: center; gap: 16px; z-index: 600; font-weight: 800; font-size: 30px; letter-spacing: -0.02em; }
+  #logoTL img { width: 70px; height: 70px; }
+  #prog { position: absolute; left: 50px; right: 50px; top: 30px; height: 6px; z-index: 601; display: flex; gap: 8px; }
+  #prog i { flex: 1; border-radius: 3px; background: rgba(28,23,38,0.12); display: block; overflow: hidden; }
+  #prog i b { display: block; height: 100%; background: #5A17E6; width: 0; }
+</style></head>
+<body><div id="stage"></div>
+<div id="logoTL"><img src="data:image/png;base64,LOGO_BIG"><span>HeliosLabs Storefront</span></div>
+<script>
+window.DURATION = 75.8;
+const stage = document.getElementById('stage');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+function springS(dt, f = 2.2, z = 0.62) { if (dt <= 0) return 0; if (dt > 1.8) return 1; const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt)); }
+const sp = (t, t0) => springS(t - t0);
+const expo = (t, t0, d) => { const p = clamp((t - t0) / d); return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); };
+const inout = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const ramp = (t, a, d) => inout(clamp((t - a) / d));
+function E(parent, css, html, cls) { const e = document.createElement('div'); e.className = cls || 'a'; Object.assign(e.style, css || {}); if (html !== undefined) e.innerHTML = html; parent.appendChild(e); return e; }
+const HD = (p, y, size, html, color = '#1C1726') => E(p, { top: y + 'px', fontSize: size + 'px', color }, html, 'hd');
+const SM = (p, y, size, html) => E(p, { top: y + 'px', fontSize: size + 'px' }, html, 'sm');
+// bouncy word pop-up (new style for this reel)
+function words(e) { e.innerHTML = e.innerHTML.split(/(<[^>]+>|\s+)/).map(w => (w.startsWith('<') || /^\s*$/.test(w)) ? w : `<span class="w" style="display:inline-block">${w}</span>`).join(''); e.ws = [...e.querySelectorAll('.w')]; return e; }
+function bounce(e, t, a, b = 1e9, st = 0.07) { if (!e.ws) words(e); const q = clamp((t - b) / 0.25); e.style.visibility = t < a || q >= 1 ? 'hidden' : 'visible'; e.style.opacity = 1 - q;
+  e.ws.forEach((w, i) => { const s = a + i * st, p = clamp(springS(t - s, 2.6, 0.45), 0, 1.3); w.style.transform = `translateY(${(1 - p) * 80}px) scaleY(${lerp(0.6, 1, clamp(p))})`; w.style.opacity = clamp((t - s) / 0.1); }); }
+function tin(e, t, a, b = 1e9, dy = 30) { const p = expo(t, a, 0.6), q = clamp((t - b) / 0.3); const o = Math.min(clamp((t - a) / 0.3), 1 - q); e.style.opacity = o; e.style.transform = `translateY(${(1 - p) * dy}px)`; e.style.visibility = o < 0.003 ? 'hidden' : 'visible'; }
+function pop(e, t, a, b = 1e9, extra = '') { const p = clamp(sp(t, a), 0, 1.2) * (1 - clamp(sp(t, b))); e.style.transform = `${extra} scale(${p})`; e.style.visibility = p < 0.003 ? 'hidden' : 'visible'; }
+function fadeUp(e, t, a, b = 1e9, dy = 60, extra = '') { const p = sp(t, a), q = clamp((t - b) / 0.3); e.style.opacity = clamp((t - a) / 0.25) * (1 - q); e.style.transform = `${extra} translateY(${(1 - p) * dy}px)`; e.style.visibility = (t < a || q >= 1) ? 'hidden' : 'visible'; }
+const LG = s => `<img src="data:image/png;base64,LOGO_BIG" style="width:${s}px;height:${s}px;display:block">`;
+const ORG = '#5A17E6', PUR = '#5A17E6', INK = '#1C1726', MUT = '#8A8172', RED = '#E5354F', GRN = '#1f9d55';
+// ---------- kurti illustration ----------
+let PID = 0;
+function kurti(w, c, acc, pat) { const id = 'p' + (PID++); const h = w * 1.3;
+  const pats = { dots: `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${c}"/><circle cx="5" cy="5" r="1.6" fill="${acc}" opacity=".7"/></pattern>`,
+    stripe: `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${c}"/><rect width="3" height="8" fill="${acc}" opacity=".35"/></pattern>`,
+    block: `<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c}"/><path d="M8 2 L14 8 L8 14 L2 8 Z" fill="none" stroke="${acc}" stroke-width="1.4" opacity=".75"/><circle cx="8" cy="8" r="1.4" fill="${acc}"/></pattern>`,
+    plain: `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${c}"/></pattern>`,
+    chikan: `<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${c}"/><path d="M7 3 Q10 7 7 11 Q4 7 7 3Z" fill="${acc}" opacity=".55"/></pattern>` };
+  return `<svg width="${w}" height="${h}" viewBox="0 0 100 130"><defs>${pats[pat]}</defs>
+    <path d="M37 8 Q50 22 63 8 L79 14 L94 42 L81 48 L74 34 L75 60 Q80 92 90 124 L10 124 Q20 92 25 60 L26 34 L19 48 L6 42 L21 14 Z" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+    <path d="M37 8 Q50 22 63 8" fill="none" stroke="${acc}" stroke-width="2.4"/><path d="M50 15 L50 40" stroke="${acc}" stroke-width="1.6"/>
+    <path d="M10 124 Q50 118 90 124" fill="none" stroke="${acc}" stroke-width="3"/><path d="M75 60 Q50 66 25 60" fill="none" stroke="${acc}" stroke-width="1.6" opacity=".7"/></svg>`; }
+const PRODUCTS = [
+  { n: 'Mustard Anarkali', p: '₹1,299', c: '#e3a72f', a: '#8a2b1a', pat: 'block', bg: '#f7e7c4' },
+  { n: 'Indigo Block Print', p: '₹999', c: '#2b3f7d', a: '#e8e2d0', pat: 'dots', bg: '#dde3f2' },
+  { n: 'Rose Chikankari', p: '₹1,499', c: '#e8a1ad', a: '#fff5f5', pat: 'chikan', bg: '#f8e1e4' },
+  { n: 'Sage Cotton Set', p: '₹1,199', c: '#8fae8b', a: '#f4f1e4', pat: 'stripe', bg: '#e4eee0' },
+  { n: 'Maroon Festive', p: '₹1,799', c: '#7e1f2e', a: '#e7b851', pat: 'block', bg: '#f1dcd7' },
+  { n: 'Ivory Straight Kurti', p: '₹899', c: '#efe6d2', a: '#b88a4a', pat: 'chikan', bg: '#f3eee4' },
+];
+function prodCard(parent, k, w, css = {}) { const P = PRODUCTS[k]; const ih = w * 1.1;
+  const e = E(parent, Object.assign({ width: w + 'px', borderRadius: '18px', background: '#fff', overflow: 'hidden', boxShadow: '0 6px 18px rgba(80,50,20,0.12)' }, css));
+  e.innerHTML = `<div style="height:${ih}px;background:${P.bg};display:flex;align-items:center;justify-content:center">${kurti(w * 0.66, P.c, P.a, P.pat)}</div>
+    <div style="padding:${w * 0.05}px ${w * 0.07}px ${w * 0.07}px;font-family:Inter;color:#2a2018"><div style="font-size:${w * 0.085}px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${P.n}</div>
+    <div class="pr" style="display:inline-block;margin-top:${w * 0.02}px;font-size:${w * 0.1}px;font-weight:800;color:${ORG};border-radius:8px;padding:0 4px;margin-left:-4px">${P.p}</div>
+    <div style="font-size:${w * 0.065}px;color:#2f9b57;font-weight:600;margin-top:2px">● In stock</div></div>`;
+  return e; }
+
+// ---------- scenes ----------
+
+const BGS = ['#F7E7C4', '#DDE3F2', '#F8E1E4', '#E4EEE0', '#F1DCD7', '#F3EEE4'];
+const KIND = [['#e3a72f', '#8a2b1a', 'block'], ['#2b3f7d', '#e8e2d0', 'dots'], ['#e8a1ad', '#fff5f5', 'chikan'], ['#8fae8b', '#f4f1e4', 'stripe'], ['#7e1f2e', '#e7b851', 'block'], ['#efe6d2', '#b88a4a', 'chikan']];
+const thumb = (i, s) => { const [c, a, p] = KIND[i % 6]; return kurti(s * 0.66, c, a, p); };
