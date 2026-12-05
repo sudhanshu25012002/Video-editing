@@ -1,0 +1,204 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--ink:#14112B;--pur:#5A17E6;--bg:#F4F1EA;--card:#FFFFFF;--mut:#6F6A80;--line:#E4DFD3;--ac:#5A17E6;--acl:#EEE7FF}
+*{box-sizing:border-box}html,body{margin:0;background:#888}
+body{font-family:'Inter',sans-serif;color:var(--ink)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;background:var(--bg)}
+.a{position:absolute}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(20,17,43,.11) 1.6px,transparent 1.7px);background-size:36px 36px}
+.hdr{position:absolute;left:64px;right:64px;top:48px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;z-index:5}
+.hdr img{width:52px;height:52px;border-radius:15px}
+.hdr .pg{margin-left:auto;font-size:19px;font-weight:800;letter-spacing:.08em;padding:9px 18px;border-radius:30px;border:2px solid currentColor;opacity:.75}
+.nav{position:absolute;left:64px;right:64px;top:124px;display:flex;gap:7px}
+.nav span{flex:auto;text-align:center;padding:9px 0;border-radius:11px;font-size:16px;font-weight:800;letter-spacing:.02em;color:var(--mut);background:rgba(20,17,43,.05)}
+.nav span.on{background:var(--ac);color:#fff;box-shadow:0 8px 18px -8px var(--ac)}
+.nav span.done{color:var(--ink);background:rgba(20,17,43,.09)}
+.col{position:absolute;left:64px;right:64px;top:196px;bottom:52px;display:flex;flex-direction:column;gap:20px}
+.term{display:flex;align-items:flex-end;gap:22px}
+.term .no{font-size:132px;font-weight:900;letter-spacing:-.06em;line-height:.78;color:transparent;-webkit-text-stroke:3px var(--ac)}
+.term h1{margin:0;font-size:92px;font-weight:900;letter-spacing:-.05em;line-height:.86}
+.term .full{font-size:25px;font-weight:700;color:var(--ac);margin-top:10px;letter-spacing:-.01em}
+.pos{font-size:22px;font-weight:600;color:var(--mut);font-style:italic}
+.tag{font-size:31px;font-weight:800;letter-spacing:-.02em;line-height:1.2;padding-left:22px;border-left:7px solid var(--ac)}
+.def{font-size:29px;font-weight:500;line-height:1.42;color:#2E2A40}
+.def b{font-weight:800;color:var(--ink)}
+.vis{flex:1;min-height:0;border-radius:30px;background:var(--card);box-shadow:0 30px 70px -40px rgba(20,17,43,.35),0 0 0 2px var(--line);position:relative;overflow:hidden;padding:30px 34px}
+.lbl{font-size:18px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.ex{border-radius:26px;background:var(--acl);padding:22px 28px;font-size:26px;font-weight:600;line-height:1.4;color:#2E2A40}
+.ex .lbl{color:var(--ac);margin-bottom:8px;display:block}
+.rem{border-radius:26px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:20px 26px;font-size:25px;font-weight:500;line-height:1.38;margin-right:96px;min-height:112px}
+.rem .ic{width:62px;height:62px;border-radius:18px;background:var(--ac);display:grid;place-items:center;font-size:30px;flex:none}
+.rem em{font-style:normal;font-weight:900;color:#FFD66B}
+.sw{position:absolute;right:64px;bottom:72px;width:72px;height:72px;border-radius:36px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;box-shadow:0 14px 30px -12px var(--ac)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:16px;background:#F5F3FA;font-size:25px;font-weight:700;box-shadow:0 0 0 2px var(--line)}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.node{flex:1;border-radius:24px;padding:30px 16px;text-align:center;background:#F7F5FB;box-shadow:0 0 0 2px var(--line);font-size:26px;font-weight:800;line-height:1.25}
+.node .e{font-size:60px;display:block;margin-bottom:10px}
+.arr{font-size:38px;font-weight:900;color:var(--ac);flex:none}
+.li{display:flex;align-items:center;gap:16px;font-size:27px;font-weight:700;line-height:1.25}
+.li i{width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--acl);color:var(--ac)}
+</style></head><body>
+<script>
+const LG = 'data:image/png;base64,HELIOSB64';
+const TERMS = ['LLM', 'Prompt', 'Tokens', 'Context', 'Hallucination', 'Agent', 'API', 'Multimodal'];
+const COLORS = [['#5A17E6', '#EEE7FF'], ['#E8590C', '#FFEBDD'], ['#0B8F6A', '#DDF5EC'], ['#1C64F2', '#E1EBFF'], ['#D6336C', '#FFE3EC'], ['#7048E8', '#ECE6FF'], ['#0E8AA8', '#DDF3F8'], ['#C2410C', '#FDEBDD']];
+const hdr = (n, light) => `<div class="hdr" style="color:${light ? '#fff' : 'var(--ink)'}"><img src="${LG}">HeliosLabs<span class="pg">${String(n).padStart(2, '0')} / 10</span></div>`;
+const nav = i => `<div class="nav">${TERMS.map((t, k) => `<span class="${k === i ? 'on' : k < i ? 'done' : ''}">${k < i ? '✓ ' : ''}${t}</span>`).join('')}</div>`;
+const S = [], ST = [];
+const term = (i, name, full, pos, tagline) => `<div class="term"><span class="no">0${i + 1}</span><div><h1>${name}</h1>${full ? `<div class="full">${full}</div>` : ''}</div><div class="pos" style="margin-left:auto;padding-bottom:6px">${pos}</div></div>
+<div class="tag">${tagline}</div>`;
+const page = (i, inner) => { ST.push(`--ac:${COLORS[i][0]};--acl:${COLORS[i][1]}`); S.push(`<div class="dots"></div>${hdr(i + 2)}${nav(i)}<div class="col">${inner}</div><span class="sw">→</span>`); };
+const ex = (t, l = 'Example') => `<div class="ex"><span class="lbl">💡 ${l}</span>${t}</div>`;
+const rem = t => `<div class="rem"><span class="ic">📌</span><div><em>Remember:</em> ${t}</div></div>`;
+
+/* ---------- 1 COVER ---------- */
+ST.push('');
+S.push(`<div class="a" style="inset:0;background:radial-gradient(100% 70% at 80% 0%,#4B1FB8 0%,#1A1240 48%,#0C0A1C 100%)"></div>
+<div class="a" style="inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.6px,transparent 1.7px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 75%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%)"></div>
+${hdr(1, true)}
+<div class="a" style="left:64px;top:150px;display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:30px;background:rgba(255,214,107,.14);border:1.5px solid rgba(255,214,107,.55);color:#FFD66B;font-size:21px;font-weight:800;letter-spacing:.12em">📖 AI GLOSSARY FOR BEGINNERS</div>
+<div class="a" style="left:60px;right:60px;top:226px;color:#fff;font-weight:900;letter-spacing:-.05em;line-height:.95">
+  <div style="font-size:78px">BEFORE USING AI,</div>
+  <div style="display:flex;align-items:flex-end;gap:22px;margin-top:8px"><span style="font-size:96px;padding-bottom:6px">LEARN THESE</span></div>
+  <div style="display:flex;align-items:flex-end;gap:24px;margin-top:2px"><span style="font-size:240px;line-height:.8;background:linear-gradient(135deg,#FFD66B,#FF8FB1 55%,#A98BFF);-webkit-background-clip:text;color:transparent">8</span><span style="font-size:150px;line-height:.86">TERMS.</span></div></div>
+<div class="a" style="left:64px;right:64px;top:668px;font-size:33px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.38">Understand the technology you’re using.<br><span style="color:rgba(255,255,255,.55)">A simple guide for AI beginners.</span></div>
+<div class="a" style="left:40px;right:40px;top:830px;height:340px">
+${TERMS.map((t, k) => { const pos = [[24, 20, -7], [246, 0, 4], [468, 26, -3], [690, 4, 6], [40, 170, 5], [310, 182, -4], [540, 160, 3], [770, 178, -6]][k]; return `<div class="a" style="left:${pos[0]}px;top:${pos[1]}px;transform:rotate(${pos[2]}deg);width:${t.length > 9 ? 250 : 200}px;padding:18px 20px 16px;border-radius:20px;background:#fff;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);border-top:8px solid ${COLORS[k][0]}"><div style="font-size:15px;font-weight:800;letter-spacing:.12em;color:${COLORS[k][0]}">0${k + 1}</div><div style="font-size:${t.length > 9 ? 31 : 36}px;font-weight:900;letter-spacing:-.04em;color:#14112B">${t}</div></div>` }).join('')}
+</div>
+<div class="a" style="left:64px;bottom:60px;display:flex;align-items:center;gap:18px;padding:20px 30px;border-radius:40px;background:#fff;color:#14112B;font-size:28px;font-weight:900">Swipe to learn <span style="width:48px;height:48px;border-radius:24px;background:#5A17E6;color:#fff;display:grid;place-items:center">→</span></div>`);
+
+/* ---------- 2 LLM ---------- */
+page(0, term(0, 'LLM', 'Large Language Model', 'noun · the engine', 'The technology behind many AI chat tools.') + `
+<div class="def">An LLM is an AI model <b>trained on large amounts of data</b> to <b>understand and generate human-like text.</b></div>
+<div class="vis" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+  <div class="flow">
+    <div class="node"><span class="e">📚</span>Large amounts<br>of data</div><span class="arr">→</span>
+    <div class="node" style="background:#5A17E6;color:#fff;box-shadow:0 20px 40px -18px #5A17E6"><span class="e" style="display:grid;grid-template-columns:repeat(4,14px);gap:7px;justify-content:center;margin:8px 0 18px">${Array.from({ length: 12 }, (_, k) => `<i style="width:14px;height:14px;border-radius:7px;background:rgba(255,255,255,${[.9, .4, .7, .3, .5, 1, .35, .8, .6, .3, .9, .5][k]})"></i>`).join('')}</span>Language<br>model</div><span class="arr">→</span>
+    <div class="node"><span class="e">💬</span>Human-like<br>text</div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="align-self:flex-end;padding:14px 22px;border-radius:22px 22px 6px 22px;background:#14112B;color:#fff;font-size:28px;font-weight:600">Explain how solar panels work 🌞</div>
+    <div style="align-self:flex-start;padding:14px 22px;border-radius:22px 22px 22px 6px;background:#EEE7FF;font-size:28px;font-weight:600;color:#2E2A40">Solar panels turn sunlight into electricity…<span style="display:inline-block;width:12px;height:26px;background:#5A17E6;vertical-align:-4px;margin-left:4px;border-radius:2px"></span></div></div>
+</div>
+${ex('When you ask an AI chatbot to explain a topic, an LLM helps generate the response.')}
+${rem('ChatGPT, Claude and Gemini are AI assistants powered by language models.')}`);
+
+/* ---------- 3 PROMPT ---------- */
+const meter = (n, c) => `<span style="display:inline-flex;gap:5px">${[0, 1, 2, 3, 4].map(k => `<i style="width:26px;height:12px;border-radius:6px;background:${k < n ? c : '#E4DFD3'}"></i>`).join('')}</span>`;
+const mk = (t, l) => `<span style="background:#FFEBDD;border-bottom:4px solid #E8590C;padding:0 3px;border-radius:4px;position:relative">${t}<sup style="font-size:14px;font-weight:900;color:#E8590C;letter-spacing:.06em;margin-left:4px">${l}</sup></span>`;
+page(1, term(1, 'Prompt', '', 'noun · your instructions', 'The instructions you give to an AI tool.') + `
+<div class="def">A prompt <b>tells AI what you want it to do.</b></div>
+<div class="vis" style="display:flex;flex-direction:column;gap:22px;justify-content:center;padding:30px 32px">
+  <div>
+    <div style="display:flex;align-items:center;margin-bottom:12px"><span class="lbl" style="color:#D6336C">✕ Weak prompt</span><span style="margin-left:auto;display:flex;gap:12px;align-items:center;font-size:18px;font-weight:800;color:#6F6A80">RESULT ${meter(1, '#D6336C')}</span></div>
+    <div style="border-radius:20px;border:2.5px solid #F3C3D3;background:#FFF6F9;padding:26px 28px;font-size:36px;font-weight:700;color:#5A5468">“Write about marketing.”</div></div>
+  <div>
+    <div style="display:flex;align-items:center;margin-bottom:12px"><span class="lbl" style="color:#0B8F6A">✓ Better prompt</span><span style="margin-left:auto;display:flex;gap:12px;align-items:center;font-size:18px;font-weight:800;color:#6F6A80">RESULT ${meter(5, '#0B8F6A')}</span></div>
+    <div style="border-radius:20px;border:2.5px solid #9FDDC7;background:#F3FBF8;padding:26px 28px;font-size:35px;font-weight:700;line-height:1.62;color:#14112B">“${mk('Explain 5 digital marketing strategies', 'TASK')} ${mk('for a small clothing business.', 'WHO')} ${mk('Give practical examples', 'DETAIL')} ${mk('in simple language.', 'STYLE')}”</div></div>
+</div>
+${rem('<b>Better instructions</b> can lead to more useful results.')}`);
+
+/* ---------- 4 TOKENS ---------- */
+const TK = [['AI', '#DDF5EC'], [' models', '#E1EBFF'], [' break', '#FFE3EC'], [' text', '#FFF1C9'], [' into', '#ECE6FF'], [' tok', '#DDF3F8'], ['ens', '#FDEBDD'], ['!', '#E8E5EF']];
+page(2, term(2, 'Tokens', '', 'noun · bite-sized text', 'The small pieces of text AI processes.') + `
+<div class="def">AI models don’t necessarily process text word by word. They break it into tokens, which can be <b>whole words, parts of words or punctuation.</b></div>
+<div class="vis" style="display:flex;flex-direction:column;justify-content:center;gap:26px;padding:28px 32px">
+  <div class="lbl" style="color:#0B8F6A">💡 Example — a sentence divided into pieces</div>
+  <div style="font-size:38px;font-weight:800;color:#2E2A40">“AI models break text into tokens!”</div>
+  <div style="font-size:30px;color:#0B8F6A;font-weight:900;line-height:.5;margin-left:20px">↓</div>
+  <div style="display:flex;flex-wrap:nowrap;gap:8px;margin-bottom:14px">${TK.map(([t, c], k) => `<span class="mono" style="padding:16px 11px;border-radius:14px;background:${c};font-size:31px;font-weight:700;white-space:pre;box-shadow:inset 0 0 0 2px rgba(20,17,43,.07);position:relative">${t.replace(' ', '·')}<sub style="position:absolute;left:0;right:0;text-align:center;bottom:-28px;font-size:15px;font-family:Inter;font-weight:800;color:#9A95A8">${k + 1}</sub></span>`).join('')}</div>
+  <div style="display:flex;gap:16px;align-items:center;margin-top:16px;font-size:21px;font-weight:700;color:#6F6A80"><span style="padding:7px 14px;border-radius:10px;background:#14112B;color:#fff;font-weight:800">8 tokens</span>“tokens” is split in two · illustrative split</div>
+</div>
+<div class="ex" style="display:flex;flex-direction:column;gap:14px;margin-right:96px"><span class="lbl" style="margin:0">⚠ Why it matters</span>
+  <div>Token limits can affect how much text you can send and how much AI can generate.</div>
+  <div style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:#6F6A80"><div style="flex:1;height:22px;border-radius:11px;background:#fff;display:flex;overflow:hidden;box-shadow:inset 0 0 0 2px #BFE6D7"><i style="width:58%;background:#0B8F6A"></i><i style="width:30%;background:#6FCDA8"></i></div>LIMIT</div>
+  <div style="display:flex;gap:22px;font-size:18px;font-weight:800;color:#6F6A80;margin-top:-6px"><span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#0B8F6A;vertical-align:-1px"></i> What you send</span><span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#6FCDA8;vertical-align:-1px"></i> What AI generates</span></div></div>
+<div style="height:0;margin-top:-20px"></div>`);
+
+/* ---------- 5 CONTEXT WINDOW ---------- */
+const CW = [['🎯', 'Your current instructions.'], ['💬', 'Previous messages.'], ['📄', 'Uploaded documents.'], ['🧩', 'Other information supplied to the model.']];
+page(3, term(3, 'Context', 'Context Window', 'noun · working space', 'How much information an AI model can consider in a conversation or task at one time.') + `
+<div class="vis" style="padding:26px 30px;display:flex;gap:28px;overflow:visible">
+  <div style="flex:1.05;display:flex;flex-direction:column;gap:14px"><div class="lbl">This can include:</div>
+    ${CW.map(([e, t]) => `<div class="li" style="font-size:25px"><i>${e}</i>${t}</div>`).join('')}</div>
+  <div style="flex:.95;position:relative">
+    <div style="position:absolute;inset:6px 0 60px 0;border-radius:20px;border:4px solid #1C64F2;background:#F3F7FF;overflow:hidden">
+      <div style="height:38px;background:#1C64F2;display:flex;align-items:center;gap:7px;padding:0 14px"><i style="width:11px;height:11px;border-radius:6px;background:#fff;opacity:.8"></i><i style="width:11px;height:11px;border-radius:6px;background:#fff;opacity:.6"></i><span style="margin-left:auto;color:#fff;font-size:15px;font-weight:800;letter-spacing:.08em">CONTEXT WINDOW</span></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:8px">${[['#1C64F2', '88%'], ['#7DA6F7', '64%'], ['#7DA6F7', '76%'], ['#B9CFFA', '92%'], ['#B9CFFA', '70%'], ['#D3E0FC', '84%']].map(([c, w]) => `<i style="display:block;height:20px;width:${w};border-radius:6px;background:${c}"></i>`).join('')}</div></div>
+    <div style="position:absolute;left:40px;right:-20px;bottom:-14px;height:100px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px #E4DFD3,0 12px 20px -10px rgba(0,0,0,.25);padding:14px;opacity:.55;transform:rotate(-3deg)"><div style="font-size:15px;font-weight:800;color:#D6336C">📄 page 240… doesn’t fit</div>${[1, 2].map(() => '<i style="display:block;height:12px;border-radius:6px;background:#E4DFD3;margin-top:9px"></i>').join('')}</div>
+  </div>
+</div>
+${ex('When you upload a large document, the model’s context limit can affect how much information it can process together.')}
+${rem('Context window is <b>not the same as unlimited memory.</b>')}`);
+
+/* ---------- 6 HALLUCINATION ---------- */
+page(4, term(4, 'Hallucination', 'AI Hallucination', 'noun', 'When AI generates information that sounds convincing but is incorrect or made up.') + `
+<div class="vis" style="padding:26px 30px;display:flex;flex-direction:column;gap:18px">
+  <div class="lbl" style="color:#D6336C">💡 Example</div>
+  <div style="display:flex;gap:14px;align-items:flex-start"><span style="width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#D6336C,#FF8FB1);color:#fff;display:grid;place-items:center;font-size:26px;flex:none">✦</span>
+    <div style="padding:18px 24px;border-radius:6px 24px 24px 24px;background:#FFF1F5;font-size:29px;font-weight:600;line-height:1.4;color:#2E2A40">Here’s a great source: <b>“Neural Retail Trends”</b> by <b>Dr. A. Mehta</b>, <i>Journal of Applied AI</i>, 2021.</div></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:-6px"><span style="padding:8px 20px;border:5px solid #D6336C;border-radius:12px;color:#D6336C;font-size:26px;font-weight:900;letter-spacing:.08em;transform:rotate(-5deg)">✕ DOESN’T EXIST</span></div>
+  <div style="font-size:23px;font-weight:600;color:#6F6A80;margin-top:-62px;max-width:560px">AI gives you a research paper title and author that don’t actually exist.</div>
+<div style="height:2px;background:var(--line);margin:4px 0"></div><div><div class="lbl" style="margin-bottom:12px">It may produce:</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[['📊', 'Fake statistics.'], ['❌', 'Incorrect facts.'], ['📑', 'Non-existent research papers.'], ['🔗', 'Unverified citations.']].map(([e, t]) => `<div class="li" style="font-size:24px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 0 0 2px var(--line)"><i>${e}</i>${t}</div>`).join('')}</div></div></div>
+${rem('Always <b>verify important information</b> before relying on it.')}`);
+
+/* ---------- 7 AI AGENT ---------- */
+const AG = [['🧭', 'Break a task into steps.'], ['🔍', 'Search for information.'], ['🔌', 'Use connected tools.'], ['⚡', 'Perform actions based on instructions.']];
+page(5, term(5, 'Agent', 'AI Agent', 'noun · the doer', 'An AI system that can work through tasks, sometimes using external tools.') + `
+<div class="vis" style="padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:22px">
+  <div style="display:flex;gap:14px;align-items:center;font-size:24px;font-weight:700;color:#6F6A80"><span style="padding:8px 14px;border-radius:12px;background:#F5F3FA;box-shadow:0 0 0 2px var(--line);color:#14112B;font-weight:800">💬 Basic chatbot</span>mainly responds to questions: <b style="color:#14112B">Q → A</b></div>
+  <div style="font-size:28px;font-weight:700;color:#2E2A40">An <span style="color:#7048E8;font-weight:900">🤖 AI agent</span> can potentially:</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${AG.map(([e, t], k) => `<div style="border-radius:18px;background:#F6F3FF;box-shadow:0 0 0 2px #DCD2FB;padding:22px 18px;display:flex;gap:14px;align-items:center;font-size:26px;font-weight:800;line-height:1.22"><span style="width:54px;height:54px;border-radius:15px;background:#7048E8;color:#fff;display:grid;place-items:center;font-size:21px;flex:none">${e}</span><span><span style="color:#7048E8;font-size:17px;letter-spacing:.1em;display:block">STEP ${k + 1}</span>${t}</span></div>`).join('')}</div>
+</div>
+${ex('An AI agent could <b>research a topic</b> → <b>organise the findings</b> → <b>prepare a report.</b>')}
+${rem('Agents have different levels of autonomy. <b>Important actions may still need human approval.</b> ✋')}`);
+
+/* ---------- 8 API ---------- */
+page(6, term(6, 'API', 'Application Programming Interface', 'noun', 'A way for different software systems to communicate with each other.') + `
+<div class="vis" style="padding:26px 30px;display:flex;flex-direction:column;gap:18px">
+  <div class="lbl" style="color:#0E8AA8">💡 Simple example</div>
+  <div style="font-size:26px;font-weight:600;line-height:1.4;color:#2E2A40">Imagine your shopping website uses a payment gateway.</div>
+  <div style="flex:1;display:flex;align-items:center;gap:0">
+    <div style="width:262px;border-radius:20px;box-shadow:0 0 0 2.5px var(--line);overflow:hidden;flex:none;background:#fff"><div style="height:30px;background:#F1EFF6;display:flex;gap:6px;align-items:center;padding:0 12px"><i style="width:9px;height:9px;border-radius:5px;background:#F87171"></i><i style="width:9px;height:9px;border-radius:5px;background:#FBBF24"></i><i style="width:9px;height:9px;border-radius:5px;background:#34D399"></i></div><div style="padding:14px;text-align:center"><div style="font-size:56px">🛍️</div><div style="font-size:24px;font-weight:800">Your website</div><div style="margin-top:10px;padding:8px;border-radius:10px;background:#14112B;color:#fff;font-size:17px;font-weight:800">Pay ₹1,499</div></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6px">
+      <div class="mono" style="font-size:15px;font-weight:700;color:#0E8AA8">request →</div>
+      <div style="width:100%;height:4px;background:repeating-linear-gradient(90deg,#0E8AA8 0 12px,transparent 12px 20px)"></div>
+      <div style="padding:12px 18px;border-radius:16px;background:#0E8AA8;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;box-shadow:0 14px 26px -12px #0E8AA8">API</div>
+      <div style="width:100%;height:4px;background:repeating-linear-gradient(90deg,#1F9D55 0 12px,transparent 12px 20px)"></div>
+      <div class="mono" style="font-size:15px;font-weight:700;color:#1F9D55">← status</div></div>
+    <div style="width:262px;border-radius:20px;box-shadow:0 0 0 2.5px var(--line);flex:none;background:#fff;padding:18px 14px;text-align:center"><div style="font-size:56px">💳</div><div style="font-size:24px;font-weight:800">Payment provider</div><div style="margin-top:10px;padding:8px;border-radius:10px;background:#E1F4E6;color:#1F9D55;font-size:17px;font-weight:800">✓ Success</div></div>
+  </div>
+  <div style="font-size:24px;font-weight:600;line-height:1.42;color:#2E2A40">When a customer pays, your website can communicate with the payment provider <b>through an API</b> to process the transaction and receive its status.</div>
+</div>
+${rem('APIs help <b>connect different applications and services.</b>')}`);
+
+/* ---------- 9 MULTIMODAL ---------- */
+page(7, term(7, 'Multimodal', 'Multimodal AI', 'adjective', 'AI that can work with more than one type of information.') + `
+<div class="vis" style="padding:26px 30px;display:flex;align-items:center;gap:18px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1.2">${[['✍️', 'Text', '#FFF1C9'], ['🖼️', 'Images', '#FFE3EC'], ['🎧', 'Audio', '#DDF5EC'], ['🎬', 'Video', '#E1EBFF']].map(([e, t, c]) => `<div style="border-radius:20px;background:${c};padding:18px 16px;display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800"><span style="font-size:36px">${e}</span>${t}</div>`).join('')}</div>
+  <span class="arr" style="color:#C2410C">→</span>
+  <div style="flex:.75;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDBA74,#C2410C);display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900;text-align:center;line-height:1.1;box-shadow:0 0 0 12px #FDEBDD,0 0 0 24px #FEF5EC">✦<br>One<br>AI model</div>
+</div>
+<div class="ex"><span class="lbl">💡 Example</span>
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><span style="width:96px;height:66px;border-radius:12px;background:#fff;display:flex;align-items:flex-end;gap:6px;padding:10px;flex:none;box-shadow:0 0 0 2px #F6D2B8">${[30, 46, 24, 40, 54].map(h => `<i style="flex:1;height:${h * .8}px;background:#C2410C;border-radius:3px"></i>`).join('')}</span><span>Upload a picture of a chart and ask AI to <b>explain what the data shows.</b></span></div>
+  <div style="display:flex;gap:16px;align-items:center"><span style="width:96px;height:66px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;gap:4px;flex:none;box-shadow:0 0 0 2px #F6D2B8">${[12, 26, 40, 22, 34, 16, 30, 10].map(h => `<i style="width:5px;height:${h}px;background:#C2410C;border-radius:3px"></i>`).join('')}</span><span>Or give it an audio recording and <b>ask for a summary.</b></span></div></div>
+${rem('Multimodal AI goes <b>beyond text-only interactions.</b>')}`);
+
+/* ---------- 10 CLOSING ---------- */
+ST.push('');
+const RECIPE = [['Context', 'Who you are & the situation'], ['Clear task', 'What exactly you want'], ['Relevant details', 'Facts the AI needs'], ['Constraints', 'Length, tone, limits'], ['Desired output format', 'List, table, email…']];
+S.push(`<div class="a" style="inset:0;background:radial-gradient(100% 70% at 80% 0%,#4B1FB8 0%,#1A1240 50%,#0C0A1C 100%)"></div>
+<div class="a" style="inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.6px,transparent 1.7px);background-size:36px 36px"></div>
+${hdr(10, true)}
+<div class="a" style="left:64px;right:64px;top:124px;display:flex;gap:7px">${TERMS.map((t, k) => `<span style="flex:auto;text-align:center;padding:9px 0;border-radius:11px;font-size:16px;font-weight:800;background:${COLORS[k][0]};color:#fff">✓ ${t}</span>`).join('')}</div>
+<div class="a" style="left:60px;right:60px;top:204px;color:#fff;font-size:80px;font-weight:900;letter-spacing:-.05em;line-height:.98">NOW YOU SPEAK<br>THE <span style="background:linear-gradient(90deg,#FFD66B,#FF8FB1,#A98BFF);-webkit-background-clip:text;color:transparent">LANGUAGE OF AI.</span></div>
+<div class="a" style="left:64px;right:64px;top:420px;border-radius:30px;background:#fff;padding:30px 32px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
+  <div style="font-size:19px;font-weight:800;letter-spacing:.14em;color:#5A17E6">ONE MORE THING TO REMEMBER</div>
+  <div style="font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 20px">A good prompt usually includes:</div>
+  <div style="display:flex;flex-direction:column;gap:10px">${RECIPE.map(([t, d], k) => `<div style="display:flex;align-items:center;gap:18px;border-radius:18px;padding:12px 18px;background:${COLORS[[0, 1, 2, 3, 6][k]][1]}"><span style="width:48px;height:48px;border-radius:14px;background:${COLORS[[0, 1, 2, 3, 6][k]][0]};color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none">${k + 1}</span><span style="font-size:29px;font-weight:800">${t}</span><span style="margin-left:auto;font-size:20px;font-weight:600;color:#6F6A80">${d}</span></div>`).join('')}</div></div>
+<div class="a" style="left:64px;right:64px;top:1000px;font-size:29px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.38">Understanding these terms helps you <b style="color:#fff">use AI more effectively.</b></div>
+<div class="a" style="left:64px;right:64px;top:1080px;display:flex;align-items:center;gap:20px;padding:22px 28px;border-radius:26px;background:#FFD66B;color:#14112B;font-size:32px;font-weight:900;letter-spacing:-.01em">🔖 SAVE THIS GUIDE FOR LATER.</div>
+<div class="a" style="left:64px;right:64px;top:1196px;display:flex;align-items:center;gap:18px;color:#fff"><img src="${LG}" style="width:68px;height:68px;border-radius:19px"><div style="font-size:24px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.85)">Follow <b style="color:#fff">@helioslabs.in</b> for more useful<br>tech and AI explainers.</div><span style="margin-left:auto;padding:10px 18px;border-radius:20px;border:1.5px solid rgba(255,255,255,.4);font-size:18px;font-weight:700;color:rgba(255,255,255,.75)">Made by HeliosLabs</span></div>`);
+
+document.write(S.map((s, i) => `<div class="slide" id="s${i + 1}" style="${ST[i]}">${s}</div>`).join(''));
+</script></body></html>
