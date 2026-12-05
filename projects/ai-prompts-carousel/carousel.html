@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--ink:#16121F;--pur:#5A17E6;--bg:#F4EEE3;--card:#FFFDF9;--mut:#7E7568;--line:#E5DCCD}
+*{box-sizing:border-box}html,body{margin:0;background:#999}
+body{font-family:'Inter',sans-serif;color:var(--ink)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;background:var(--bg)}
+.a{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,18,31,.05) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(22,18,31,.05) 1.5px,transparent 1.5px);background-size:54px 54px}
+.glow{position:absolute;border-radius:50%;filter:blur(80px)}
+.hdr{position:absolute;left:60px;right:60px;top:50px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;z-index:5}
+.hdr img{width:52px;height:52px;border-radius:15px}
+.hdr .pg{margin-left:auto;font-size:19px;font-weight:700;letter-spacing:.08em;padding:9px 18px;border-radius:30px;border:2px solid currentColor;opacity:.7}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ac)}
+.kick b{padding:8px 14px;border-radius:12px;background:var(--ac);color:#fff;letter-spacing:.06em}
+h2{margin:0;font-size:62px;font-weight:900;letter-spacing:-.045em;line-height:1.02}
+.card{position:absolute;left:60px;right:60px;border-radius:30px;background:var(--card);box-shadow:0 40px 80px -40px rgba(22,18,31,.35),0 0 0 2px var(--line);overflow:hidden}
+.bar{height:74px;display:flex;align-items:center;gap:10px;padding:0 16px 0 24px;background:#F3EEE5;border-bottom:2px solid var(--line)}
+.bar i{width:13px;height:13px;border-radius:7px;display:block}
+.bar .t{margin-left:12px;font-size:20px;font-weight:800;letter-spacing:.1em;color:var(--mut)}
+.bar .cp{margin-left:auto;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:20px;font-weight:800}
+.pt{padding:32px 40px 34px;font-size:31px;line-height:1.42;font-weight:500;color:#2C2536}
+.pt p{margin:0 0 18px}
+.ph{display:inline-block;padding:1px 12px;border-radius:10px;background:var(--acl);color:var(--acd);font-weight:800;font-family:'DejaVu Sans Mono',monospace;font-size:.86em;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px var(--acb)}
+.ol{margin:6px 0 20px;display:grid;gap:12px}
+.ol div{display:flex;align-items:center;gap:14px;font-weight:700}
+.ol div span{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;background:var(--ac)}
+.rule{margin-top:8px;padding:18px 22px;border-radius:18px;background:#F6F1E8;border-left:7px solid var(--ac);font-weight:600;font-size:27px;line-height:1.4}
+.when{position:absolute;left:60px;right:150px;bottom:50px;min-height:104px;border-radius:26px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:16px 26px;font-size:24px;font-weight:600;line-height:1.35}
+.when em{font-style:normal;font-weight:900;color:var(--acl2);white-space:nowrap}
+.when .ic{width:58px;height:58px;border-radius:18px;background:var(--ac);display:grid;place-items:center;font-size:28px;flex:none}
+.sw{position:absolute;right:60px;bottom:66px;width:72px;height:72px;border-radius:36px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;box-shadow:0 14px 30px -10px var(--ac)}
+.kv{display:grid;grid-template-columns:250px 1fr;gap:16px 16px;align-items:center;margin:6px 0 22px}
+.kv .k{font-weight:800;font-size:27px;color:var(--mut)}
+</style></head><body>
+<script>
+const LG = 'data:image/png;base64,HELIOSB64';
+const hdr = (n, light) => `<div class="hdr" style="color:${light ? '#fff' : 'var(--ink)'}"><img src="${LG}">HeliosLabs<span class="pg">${String(n).padStart(2, '0')} / 07</span></div>`;
+const P = s => s.replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
+const ol = (items, num = true) => `<div class="ol">${items.map((x, i) => `<div><span>${num ? i + 1 : '✓'}</span>${x}</div>`).join('')}</div>`;
+const S = [];
+const AC = [['#D9822B', '#FCEBD7', '#9A5410', '#F2C79B', '#FFC98A'], ['#3B6CF6', '#E5ECFE', '#2448B8', '#BFD0FC', '#AFC6FF'], ['#1F8A8A', '#DFF2F1', '#16615F', '#ADDAD8', '#8FE0DB'], ['#D9467A', '#FBE4EC', '#A12857', '#F4BCD0', '#FFA8C8'], ['#2DA44E', '#E1F4E6', '#1C7337', '#B4E2C1', '#8FE3A8']];
+function slide(n, kicker, title, promptHTML, when, icon) {
+  const [ac, acl, acd, acb, acl2] = AC[n - 1];
+  return `<div class="a" style="inset:0;--ac:${ac};--acl:${acl};--acd:${acd};--acb:${acb};--acl2:${acl2}">
+  <div class="grid"></div><div class="glow" style="left:640px;top:-180px;width:560px;height:560px;background:${ac};opacity:.16"></div>
+  ${hdr(n + 1)}
+  <div class="a" style="left:60px;top:136px"><span class="kick"><b>PROMPT 0${n}</b>${kicker}</span></div>
+  <div class="a" style="left:60px;right:60px;top:192px"><h2>${title}</h2></div>
+  <div class="card" style="top:${TOP[n]}px"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span class="t">COPY THIS PROMPT</span><span class="cp">⧉ Copy</span></div><div class="pt">${promptHTML}</div></div>
+  <div class="when"><span class="ic">${icon}</span><div><em>Use it when:</em> ${when}</div></div><span class="sw">→</span></div>`;
+}
+const TOP = { 1: 370, 2: 370, 3: 370, 4: 370, 5: 370 };
+
+/* ---------- 1 COVER ---------- */
+S.push(`<div class="a" style="inset:0;background:radial-gradient(110% 80% at 85% 10%,#3B1C8C 0%,#18122A 50%,#0E0B16 100%)"></div>
+<div class="a" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.04) 1.5px,transparent 1.5px);background-size:54px 54px"></div>
+<div class="glow" style="left:600px;top:80px;width:560px;height:560px;background:#7B3CFF;opacity:.42"></div>
+<div class="glow" style="left:-200px;top:980px;width:500px;height:500px;background:#D9822B;opacity:.16"></div>
+${hdr(1, true)}
+<div class="a" style="left:60px;top:150px;display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:30px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:21px;font-weight:800;letter-spacing:.12em">⌘ PROMPT PACK · 05</div>
+<div class="a" style="left:56px;top:230px;right:60px;color:#fff;font-weight:900;letter-spacing:-.055em;line-height:.92">
+  <div style="display:flex;align-items:flex-end;gap:26px"><span style="font-size:250px;line-height:.82;background:linear-gradient(180deg,#fff,#C9B5FF);-webkit-background-clip:text;color:transparent">5</span><span style="font-size:110px;padding-bottom:10px">AI<br>PROMPTS</span></div>
+  <div style="font-size:66px;letter-spacing:-.04em;margin-top:26px;line-height:1.02;color:#D9CCFF">that <span style="color:#fff">actually</span> make<br>your work <span style="color:#FFC98A">easier.</span></div></div>
+<div class="a" style="left:60px;right:60px;top:760px;height:300px;border-radius:30px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)">
+  <div style="position:absolute;left:30px;top:26px;font-size:19px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.55)">✦ ASK AI</div>
+  <div style="position:absolute;left:30px;right:30px;top:66px;font-size:30px;line-height:1.45;color:#fff;font-weight:500">Organise these notes into a practical action plan for today. Don’t invent deadlines…<span style="display:inline-block;width:4px;height:34px;background:#FFC98A;vertical-align:-6px;margin-left:6px"></span></div>
+  <div style="position:absolute;left:30px;bottom:24px;display:flex;gap:10px">${['📋 Plan', '📄 Summarise', '🔎 Research', '✉️ Rewrite', '🐞 Debug'].map(s => `<span style="padding:9px 15px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:19px;font-weight:700">${s}</span>`).join('')}</div>
+  <div style="position:absolute;right:24px;top:20px;width:62px;height:62px;border-radius:31px;background:#fff;color:#16121F;display:grid;place-items:center;font-size:28px;font-weight:900">↑</div></div>
+<div class="a" style="left:60px;top:1100px;display:flex;gap:14px;align-items:center">${[['⌘C', 'Copy.'], ['⌘V', 'Paste.'], ['⏱', 'Save hours.']].map(([k, t], i) => `<span style="display:flex;align-items:center;gap:12px;color:#fff;font-size:32px;font-weight:900;letter-spacing:-.02em"><span style="min-width:68px;height:62px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2D2540,#1C1729);box-shadow:inset 0 -5px 0 rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.15);display:grid;place-items:center;font-size:24px;font-weight:800;color:${i === 2 ? '#FFC98A' : '#C9B5FF'}">${k}</span>${t}</span>`).join('<span style="width:10px"></span>')}</div>
+<div class="a" style="left:60px;bottom:58px;display:flex;align-items:center;gap:18px;padding:20px 30px;border-radius:40px;background:#fff;color:#16121F;font-size:28px;font-weight:900">Swipe to get the prompts <span style="width:48px;height:48px;border-radius:24px;background:#5A17E6;color:#fff;display:grid;place-items:center">→</span></div>`);
+
+/* ---------- 2 ---------- */
+S.push(slide(1, 'Turn messy notes into a plan', 'Too many tasks?<br>Let AI <span style="color:#D9822B">organise them.</span>',
+  `<p>Here are my rough notes and pending tasks:</p><p>${P('[Paste your notes]')}</p><p>Organise them into:</p>
+  ${ol(['High-priority tasks', 'Tasks I can complete quickly', 'Tasks that need more planning', 'Tasks I can postpone'])}
+  <p>Create a practical action plan for today.</p><div class="rule">🚫 Don’t invent deadlines or missing information.</div>`,
+  'Your mind is full of tasks and you don’t know where to start.', '🧠'));
+
+/* ---------- 3 ---------- */
+S.push(slide(2, 'Understand long documents faster', 'Stop reading every<br>page <span style="color:#3B6CF6">manually.</span>',
+  `<p>Analyse the document I’m uploading.</p><p>Give me:</p>
+  ${ol(['A simple summary', 'The 5 most important points', 'Important dates, numbers and decisions', 'Any risks or unanswered questions'])}
+  <div class="rule">📌 Use only information from the document. Mention page numbers where possible and don’t guess missing details.</div>`,
+  'You’re dealing with lengthy PDFs, reports or documents.', '📄'));
+
+/* ---------- 4 ---------- */
+S.push(slide(3, 'Research any topic smarter', 'Don’t just ask AI for an answer.<br><span style="color:#1F8A8A">Ask it to research.</span>',
+  `<p>Research ${P('[TOPIC]')} in detail.</p><p>I need:</p>
+  ${ol(['The most important facts', 'Recent developments, where relevant', 'Advantages and disadvantages', 'Real-world examples', 'Reliable sources with links and publication dates'])}
+  <div class="rule">⚖️ Separate verified facts from assumptions. Don’t make up statistics or sources.</div>`,
+  'You’re researching a new technology, tool or business idea.', '🔎'));
+
+/* ---------- 5 ---------- */
+S.push(slide(4, 'Write better professional messages', 'Make your messages<br>sound more <span style="color:#D9467A">natural.</span>',
+  `<p style="margin-bottom:8px">Rewrite the following message for ${P('[CLIENT / CUSTOMER / COLLEAGUE]')}.</p><p>My goal is to ${P('[EXPLAIN YOUR OBJECTIVE]')}.</p><p style="margin-bottom:8px">Keep the message:</p>
+  <div class="ol" style="grid-template-columns:1.25fr 1fr;font-size:28px">${['Clear and professional', 'Natural, not robotic', 'Short and easy to understand', 'Friendly but confident'].map(x => `<div><span>✓</span>${x}</div>`).join('')}</div>
+  <div class="rule" style="margin-bottom:14px">✋ Preserve my original meaning. Don’t add promises or information that I haven’t provided.</div>
+  <p style="margin:0">Here is my draft: ${P('[Paste your message]')}</p>`,
+  'You spend too much time writing emails, replies and client messages.', '✉️'));
+
+/* ---------- 6 ---------- */
+S.push(slide(5, 'Fix code errors faster', 'Stuck on a<br><span style="color:#2DA44E">coding error?</span>',
+  `<p style="margin-bottom:12px">I’m getting this error while working on ${P('[LANGUAGE / FRAMEWORK]')}.</p>
+  <div class="kv">${[['Error message:', '[Paste error]'], ['Relevant code:', '[Paste code]'], ['Expected result:', '[Explain what should happen]'], ['Actual result:', '[Explain what is happening]']].map(([k, v]) => `<span class="k">${k}</span><span>${P(v)}</span>`).join('')}</div>
+  <div class="rule">🛠️ Find the likely root cause. Give me the smallest practical fix, explain why it works and suggest how to test it. Don’t rewrite the entire code unnecessarily.</div>`,
+  'You’re debugging an application or learning a new programming language.', '🐞'));
+
+/* ---------- 7 CLOSING ---------- */
+S.push(`<div class="a" style="inset:0;background:linear-gradient(160deg,#6A22FF 0%,#4A0FCC 55%,#2C0A85 100%)"></div>
+<div class="a" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.05) 1.5px,transparent 1.5px);background-size:54px 54px"></div>
+<div class="glow" style="left:640px;top:-120px;width:520px;height:520px;background:#FFC98A;opacity:.22"></div>
+${hdr(7, true)}
+<div class="a" style="left:58px;top:190px;color:#fff;font-weight:900;letter-spacing:-.055em;line-height:.92;font-size:124px">BETTER<br>PROMPTS.<br><span style="color:#FFC98A">BETTER<br>RESULTS.</span></div>
+<div class="a" style="left:60px;right:60px;top:720px;display:flex;align-items:center;gap:14px;color:#fff;font-size:30px;font-weight:800">
+  <span style="padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25)">🧩 Clear context</span><span style="font-size:40px">+</span>
+  <span style="padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25)">🎯 Specific instructions</span></div>
+<div class="a" style="left:60px;right:120px;top:830px;font-size:32px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.38">AI is most useful when you give it clear context and specific instructions.</div>
+<div class="a" style="left:60px;right:60px;top:990px;height:124px;border-radius:62px;background:#fff;display:flex;align-items:center;gap:20px;padding:0 20px 0 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)">
+  <span style="width:84px;height:84px;border-radius:24px;background:#FFC98A;display:grid;place-items:center;font-size:42px">🔖</span>
+  <span style="font-size:31px;font-weight:800;letter-spacing:-.02em;color:#16121F;line-height:1.2">Save these <b style="color:#5A17E6">5 prompts</b> and use them<br>in your next task.</span></div>
+<div class="a" style="left:60px;right:60px;top:1160px;display:flex;align-items:center;gap:18px;color:#fff">
+  <img src="${LG}" style="width:76px;height:76px;border-radius:20px;box-shadow:0 0 0 3px rgba(255,255,255,.3)">
+  <div><div style="font-size:29px;font-weight:900;letter-spacing:-.01em">FOLLOW @HELIOSLABS.IN</div><div style="font-size:22px;font-weight:600;opacity:.75">for more useful tech tips</div></div>
+  <span style="margin-left:auto;font-size:18px;font-weight:800;letter-spacing:.14em;opacity:.6">MADE BY HELIOSLABS</span></div>`);
+
+document.write(S.map((s, i) => `<div class="slide" id="s${i + 1}">${s}</div>`).join(''));
+</script></body></html>
