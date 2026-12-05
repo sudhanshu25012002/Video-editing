@@ -1,0 +1,203 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--ink:#111827;--bg:#ECEFF5;--card:#fff;--mut:#667085;--line:#DDE2EB;--ac:#4F46E5;--acl:#EEF0FF}
+*{box-sizing:border-box}html,body{margin:0;background:#888}
+body{font-family:'Inter','DejaVu Sans',sans-serif;color:var(--ink)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;background:var(--bg)}
+.a{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(17,24,39,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(17,24,39,.045) 2px,transparent 2px);background-size:54px 54px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;right:-380px;top:-420px;background:radial-gradient(circle,var(--acl) 0%,transparent 65%)}
+.hdr{position:absolute;left:64px;right:64px;top:48px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;z-index:5}
+.hdr img{width:52px;height:52px;border-radius:15px}
+.hdr .pg{margin-left:auto;font-size:19px;font-weight:800;letter-spacing:.08em;padding:9px 18px;border-radius:30px;border:2px solid currentColor;opacity:.75}
+.col{position:absolute;left:64px;right:64px;top:138px;bottom:52px;display:flex;flex-direction:column;gap:22px}
+.badge{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:.14em;color:var(--ac);text-transform:uppercase}
+.badge b{padding:8px 14px;border-radius:12px;background:var(--ac);color:#fff;letter-spacing:.04em;font-size:22px}
+h2{margin:12px 0 0;font-size:64px;font-weight:900;letter-spacing:-.045em;line-height:1}
+h2 span{color:var(--ac)}
+.os{display:flex;gap:18px}
+.osc{flex:1;border-radius:26px;background:var(--card);box-shadow:0 0 0 2px var(--line),0 24px 50px -34px rgba(17,24,39,.4);padding:20px 24px 24px}
+.osl{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.osl i{font-style:normal;width:32px;height:32px;border-radius:9px;background:#F1F3F8;display:grid;place-items:center;font-size:17px;color:var(--ink);letter-spacing:0}
+.keys{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.k{display:inline-grid;place-items:center;min-width:calc(var(--ks,1)*74px);height:calc(var(--ks,1)*74px);padding:0 calc(var(--ks,1)*18px);border-radius:calc(var(--ks,1)*16px);background:linear-gradient(180deg,#fff,#F4F6FA);border:2px solid #D3D9E3;box-shadow:0 calc(var(--ks,1)*7px) 0 #C2C9D6,0 calc(var(--ks,1)*12px) calc(var(--ks,1)*20px) rgba(17,24,39,.15);font-size:calc(var(--ks,1)*30px);font-weight:800;color:var(--ink);margin-bottom:calc(var(--ks,1)*7px)}
+.k.hot{background:linear-gradient(180deg,var(--ac),color-mix(in srgb,var(--ac) 82%,#000));border-color:color-mix(in srgb,var(--ac) 70%,#000);box-shadow:0 calc(var(--ks,1)*7px) 0 color-mix(in srgb,var(--ac) 60%,#000),0 calc(var(--ks,1)*14px) calc(var(--ks,1)*24px) color-mix(in srgb,var(--ac) 45%,transparent);color:#fff}
+.k.sym{font-family:'DejaVu Sans',sans-serif;font-size:calc(var(--ks,1)*34px)}
+.pl{font-size:calc(var(--ks,1)*28px);font-weight:800;color:#A0A8B8;margin-bottom:calc(var(--ks,1)*7px)}
+.to{font-size:calc(var(--ks,1)*22px);font-weight:700;color:var(--mut);margin:0 4px calc(var(--ks,1)*7px)}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.krow+.krow{margin-top:14px}
+.kl{font-size:20px;font-weight:800;color:var(--mut);white-space:nowrap}
+.vis{flex:1;min-height:0;position:relative}
+.desc{font-size:30px;font-weight:600;line-height:1.38;color:#344054}
+.desc b{color:var(--ink);font-weight:800}
+.bar{border-radius:26px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:20px 26px;font-size:27px;font-weight:700;line-height:1.35;margin-right:96px;min-height:108px}
+.bar .ic{width:62px;height:62px;border-radius:18px;background:var(--ac);display:grid;place-items:center;font-size:30px;flex:none}
+.sw{position:absolute;right:64px;bottom:70px;width:72px;height:72px;border-radius:36px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;box-shadow:0 14px 30px -12px var(--ac)}
+/* browser */
+.br{position:absolute;inset:0;border-radius:24px;background:#fff;box-shadow:0 0 0 2px var(--line),0 40px 70px -40px rgba(17,24,39,.45);overflow:hidden;display:flex;flex-direction:column}
+.tabs{height:66px;background:#E6E9F0;display:flex;align-items:flex-end;gap:4px;padding:0 16px 0 18px;flex:none}
+.dots3{display:flex;gap:8px;align-self:center;margin-right:16px}.dots3 i{width:14px;height:14px;border-radius:7px;background:#FF6159}.dots3 i:nth-child(2){background:#FFBD2E}.dots3 i:nth-child(3){background:#28C941}
+.tab{height:50px;min-width:0;flex:0 1 210px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:9px;padding:0 14px;font-size:20px;font-weight:600;color:#475467;white-space:nowrap;overflow:hidden;position:relative}
+.tab.on{background:#fff;color:var(--ink);font-weight:700}
+.tab .fv{width:22px;height:22px;border-radius:6px;flex:none;display:grid;place-items:center;font-size:13px;color:#fff;font-weight:900}
+.tab .x{margin-left:auto;font-size:15px;color:#98A2B3}
+.tabplus{align-self:center;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;font-size:26px;color:#475467;margin-left:4px}
+.omni{height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;flex:none;border-bottom:2px solid #EEF0F4}
+.omni .nv{font-size:24px;color:#98A2B3;letter-spacing:10px}
+.url{flex:1;height:44px;border-radius:22px;background:#F1F3F8;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:22px;font-weight:600;color:#344054}
+.body{flex:1;position:relative;padding:24px 28px;overflow:hidden}
+.ln{height:14px;border-radius:7px;background:#EDF0F5;margin-bottom:14px}
+.pop{position:absolute;border-radius:20px;background:#fff;box-shadow:0 0 0 2px var(--line),0 24px 40px -16px rgba(17,24,39,.35);padding:18px 22px}
+.cur{position:absolute;font-size:46px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+</style></head><body>
+<script>
+const LG = 'data:image/png;base64,HELIOSB64';
+const AC = ['#4F46E5', '#E11D48', '#0284C7', '#7C3AED', '#EA580C', '#0D9488', '#CA8A04', '#2563EB', '#16A34A', '#DC2626'];
+const ACL = ['#E4E3FF', '#FFE0E7', '#D6EEFB', '#ECE2FF', '#FFE6D5', '#D2F3EF', '#FBF0C9', '#DCE7FF', '#DAF5E2', '#FDE0E0'];
+const hdr = (n, light) => `<div class="hdr" style="color:${light ? '#fff' : 'var(--ink)'}"><img src="${LG}">HeliosLabs<span class="pg">${String(n).padStart(2, '0')} / 12</span></div>`;
+// "Ctrl + Shift + T" -> keycaps; last key highlighted
+const SYM = ['⌘', '→', '←'];
+const keys = (s, ks) => { const parts = s.split(' + '); return `<span class="keys" style="${ks ? `--ks:${ks}` : ''}">${parts.map((p, i) => `<span class="k${i === parts.length - 1 ? ' hot' : ''}${SYM.some(c => p.includes(c)) ? ' sym' : ''}">${p}</span>`).join('<span class="pl">+</span>')}</span>`; };
+const WIN = '<i>⊞</i>Windows / Linux', MAC = '<i style="font-family:DejaVu Sans">⌘</i>Mac';
+const os = (w, m, ks) => `<div class="os"><div class="osc"><div class="osl">${WIN}</div>${keys(w, ks)}</div><div class="osc"><div class="osl">${MAC}</div>${keys(m, ks)}</div></div>`;
+const fav = (c, t) => `<span class="fv" style="background:${c}">${t}</span>`;
+const tab = (t, c, l, on, extra = '') => `<div class="tab${on ? ' on' : ''}" ${extra}>${fav(c, l)}${t}<span class="x">✕</span></div>`;
+const browser = (tabs, url, body, opts = {}) => `<div class="br" style="${opts.st || ''}"><div class="tabs"><span class="dots3"><i></i><i></i><i></i></span>${tabs}<span class="tabplus" style="${opts.plus || ''}">+</span></div>
+  <div class="omni"><span class="nv">← → ↻</span><div class="url" style="${opts.urlst || ''}">${url}</div><span style="font-size:28px;${opts.star || 'color:#98A2B3'}">${opts.starc || '☆'}</span></div><div class="body">${body}</div></div>`;
+const lines = (ws) => ws.map(w => `<div class="ln" style="width:${w}%"></div>`).join('');
+const S = [], ST = [];
+const page = (i, head, sc, vis, desc, bar, barIc) => {
+  ST.push(`--ac:${AC[i]};--acl:${ACL[i]}`);
+  S.push(`<div class="grid"></div><div class="glow"></div>${hdr(i + 2)}<div class="col">
+  <div><span class="badge"><b>${String(i + 1).padStart(2, '0')}</b>Shortcut</span><h2>${head}</h2></div>
+  ${sc}<div class="vis">${vis}</div>${desc ? `<div class="desc">${desc}</div>` : ''}
+  <div class="bar"><span class="ic">${barIc}</span><div>${bar}</div></div></div><span class="sw">→</span>`);
+};
+const T1 = ['📰 News today', '#2563EB', 'N'], T2 = ['📊 Sales report', '#16A34A', 'S'], T3 = ['🎵 Playlist', '#DC2626', 'P'], T4 = ['✉ Inbox', '#7C3AED', 'I'], T5 = ['🛒 Cart', '#EA580C', 'C'];
+
+/* ---------- 1 COVER ---------- */
+ST.push('--ac:#4F46E5;--acl:#E4E3FF');
+const ck = (l, x, y, r, hot, w) => `<div class="a" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);--ks:1.9"><span class="k${hot ? ' hot' : ''}${SYM.some(c => l.includes(c)) ? ' sym' : ''}" style="${w ? `min-width:${w}px` : ''}">${l}</span></div>`;
+S.push(`<div class="a" style="inset:0;background:radial-gradient(100% 70% at 85% 5%,#3B32B5 0%,#141A3A 50%,#0A0E1F 100%)"></div>
+<div class="a" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:54px 54px"></div>
+${hdr(1, true)}
+<div class="a" style="left:64px;top:148px;display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:30px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-size:21px;font-weight:800;letter-spacing:.12em">⌨ BROWSER CHEAT SHEET</div>
+<div class="a" style="left:60px;right:60px;top:222px;color:#fff;font-weight:900;letter-spacing:-.05em;line-height:.92">
+  <div style="display:flex;align-items:flex-end;gap:26px"><span style="font-size:250px;line-height:.8;background:linear-gradient(135deg,#8DA2FF,#C084FC);-webkit-background-clip:text;color:transparent">10</span><span style="font-size:84px;padding-bottom:6px;line-height:.95">GOOGLE<br>CHROME</span></div>
+  <div style="font-size:92px;margin-top:22px">SHORTCUTS</div><div style="font-size:74px;margin-top:6px;color:#AEB8FF">YOU SHOULD KNOW</div></div>
+<div class="a" style="left:0;right:0;top:650px;height:330px">
+  ${ck('Ctrl', 70, 40, -8, 0, 170)}${ck('Shift', 330, 20, 5, 0, 190)}${ck('T', 596, 46, -4, 1)}${ck('⌘', 812, 12, 9, 0)}
+  ${ck('W', 130, 200, 6, 0)}${ck('L', 330, 196, -6, 1)}${ck('F', 520, 210, 4, 0)}${ck('D', 712, 200, -7, 0)}${ck('J', 890, 186, 8, 1)}
+</div>
+<div class="a" style="left:64px;right:64px;top:1078px;font-size:32px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.38">Stop clicking everything manually.<br><span style="color:rgba(255,255,255,.6)">These shortcuts will make browsing faster.</span></div>
+<div class="a" style="left:64px;bottom:58px;display:flex;align-items:center;gap:18px;padding:20px 30px;border-radius:40px;background:#fff;color:#111827;font-size:28px;font-weight:900">Save this cheat sheet <span style="width:48px;height:48px;border-radius:24px;background:#4F46E5;color:#fff;display:grid;place-items:center">→</span></div>`);
+
+/* ---------- 2 NEW TAB ---------- */
+page(0, 'OPEN A NEW TAB <span>INSTANTLY</span>', os('Ctrl + T', '⌘ + T'),
+  browser(tab(...T1.slice(0, 1), T1[1], T1[2], 0) + tab(T2[0], T2[1], T2[2], 0) + `<div class="tab on" style="box-shadow:0 0 0 3px var(--ac);z-index:2">${fav('#4F46E5', '+')}New tab<span class="x">✕</span></div>`, '<span style="color:#98A2B3">Search or type a URL</span>',
+    `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px"><div style="font-size:30px;font-weight:900;color:#C7CCD8;letter-spacing:-.02em">New tab</div><div style="width:70%;height:58px;border-radius:29px;box-shadow:0 0 0 2px var(--line),0 10px 20px -10px rgba(0,0,0,.2);display:flex;align-items:center;gap:12px;padding:0 24px;font-size:21px;color:#98A2B3">🔍 Search anything…<span style="width:3px;height:26px;background:var(--ac)"></span></div>
+    <div style="display:flex;gap:18px">${['#2563EB', '#16A34A', '#DC2626', '#7C3AED', '#EA580C'].map(c => `<i style="width:56px;height:56px;border-radius:16px;background:${c}22;box-shadow:inset 0 0 0 2px ${c}55"></i>`).join('')}</div></div>
+    <div class="pop" style="right:26px;top:-6px;padding:10px 16px;background:var(--ac);color:#fff;font-size:18px;font-weight:800;box-shadow:0 12px 24px -10px var(--ac)">✨ Opened instantly</div>`),
+  'Need to search something <b>without closing your current page?</b>', 'Open a new tab instantly.', '⚡');
+
+/* ---------- 3 RESTORE ---------- */
+page(1, 'ACCIDENTALLY <span>CLOSED A TAB?</span>', os('Ctrl + Shift + T', '⌘ + Shift + T', .86),
+  browser(tab(T1[0], T1[1], T1[2], 0) + `<div class="tab on" style="box-shadow:0 0 0 3px var(--ac);z-index:2">${fav(T2[1], T2[2])}${T2[0]}<span class="x">✕</span></div>` + tab(T3[0], T3[1], T3[2], 0), 'reports.example.com/q3-sales',
+    `<div style="display:flex;gap:24px;height:100%"><div style="flex:1">${lines([60, 92, 84, 70])}<div style="display:flex;align-items:flex-end;gap:12px;height:110px;margin-top:20px">${[40, 64, 52, 82, 70, 96].map(h => `<i style="flex:1;height:${h}%;border-radius:8px 8px 0 0;background:#16A34A${h > 80 ? '' : '66'}"></i>`).join('')}</div></div></div>
+    <div class="pop" style="right:24px;top:22px;display:flex;align-items:center;gap:14px;font-size:21px;font-weight:800"><span style="width:44px;height:44px;border-radius:22px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:24px">↺</span><div>Tab restored<div style="font-size:16px;font-weight:600;color:#667085">No searching needed</div></div></div>`,
+    { plus: '' }) +
+  `<div class="a" style="left:300px;top:-34px;padding:9px 16px;border-radius:12px;border:2.5px dashed var(--ac);background:#fff;color:var(--ac);font-size:18px;font-weight:800;transform:rotate(-6deg);opacity:.9">📊 Sales report ✕ closed</div><div class="a" style="left:530px;top:-30px;font-size:40px;color:var(--ac);font-weight:900;transform:rotate(20deg)">⤵</div>`,
+  'Bring back your recently closed tab <b>without searching for it again.</b>', 'This one is a lifesaver! 🛟', '♥');
+
+/* ---------- 4 SWITCH ---------- */
+const k2 = (w, l, ks) => `<div class="krow"><span class="keys" style="--ks:${ks}">${keys(w, ks).replace(/^<span class="keys"[^>]*>|<\/span>$/g, '')}</span><span class="kl">${l}</span></div>`;
+page(2, 'SWITCH TABS <span>WITHOUT YOUR MOUSE</span>',
+  `<div class="os"><div class="osc"><div class="osl">${WIN}</div>${k2('Ctrl + Tab', '= Next tab', .78)}${k2('Ctrl + Shift + Tab', '= Previous', .66)}</div><div class="osc"><div class="osl">${MAC}</div>${k2('⌘ + Option + →', '= Next tab', .72)}${k2('⌘ + Option + ←', '= Previous', .72)}</div></div>`,
+  browser(tab(T1[0], T1[1], T1[2], 0) + tab(T2[0], T2[1], T2[2], 0) + `<div class="tab on" style="box-shadow:0 0 0 3px var(--ac);z-index:2">${fav(T3[1], T3[2])}${T3[0]}<span class="x">✕</span></div>` + tab(T4[0], T4[1], T4[2], 0) + tab(T5[0], T5[1], T5[2], 0), 'music.example.com/playlist',
+    `<div style="display:flex;align-items:center;justify-content:center;gap:30px;height:100%">
+      <div style="text-align:center"><div style="width:90px;height:90px;border-radius:45px;background:#fff;box-shadow:0 0 0 3px var(--ac);display:grid;place-items:center;font-size:44px;color:var(--ac);font-weight:900">←</div><div style="font-size:19px;font-weight:800;color:#667085;margin-top:10px">PREVIOUS</div></div>
+      <div style="display:flex;gap:12px">${['#2563EB', '#16A34A', 'AC', '#7C3AED', '#EA580C'].map(c => c === 'AC' ? `<i style="width:110px;height:140px;border-radius:18px;background:var(--ac);box-shadow:0 18px 30px -12px var(--ac)"></i>` : `<i style="width:70px;height:110px;border-radius:14px;align-self:center;background:${c}22;box-shadow:inset 0 0 0 2px ${c}55"></i>`).join('')}</div>
+      <div style="text-align:center"><div style="width:90px;height:90px;border-radius:45px;background:var(--ac);display:grid;place-items:center;font-size:44px;color:#fff;font-weight:900">→</div><div style="font-size:19px;font-weight:800;color:#667085;margin-top:10px">NEXT</div></div></div>`),
+  '', 'Perfect when you have <b>multiple tabs open.</b>', '🗂');
+
+/* ---------- 5 JUMP TO TAB ---------- */
+const rng = (m, ks) => `<span class="keys" style="--ks:${ks}"><span class="k${m === '⌘' ? ' sym' : ''}">${m}</span><span class="pl">+</span><span class="k hot">1</span><span class="to">to</span><span class="k${m === '⌘' ? ' sym' : ''}">${m}</span><span class="pl">+</span><span class="k hot">8</span></span>`;
+page(3, 'GO DIRECTLY <span>TO A TAB</span>',
+  `<div class="os"><div class="osc"><div class="osl">${WIN}</div>${rng('Ctrl', .7)}</div><div class="osc"><div class="osl">${MAC}</div>${rng('⌘', .7)}</div></div>`,
+  browser(Array.from({ length: 9 }, (_, k) => `<div class="tab${k === 2 ? ' on' : ''}" style="flex:1 1 0;padding:0 8px;justify-content:center;${k === 2 ? 'box-shadow:0 0 0 3px var(--ac);z-index:2' : ''}"><span class="fv" style="background:${k === 8 ? '#111827' : k === 2 ? 'var(--ac)' : '#98A2B3'};width:30px;height:30px;font-size:16px">${k + 1}</span></div>`).join(''), 'Tab 3 of 9',
+    `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:26px">
+      <span class="keys" style="--ks:1.15"><span class="k">Ctrl</span><span class="pl">+</span><span class="k hot">3</span></span><span style="font-size:44px;color:var(--ac);font-weight:900">→</span>
+      <div style="font-size:30px;font-weight:900;letter-spacing:-.02em">Jumps to<br><span style="color:var(--ac)">the 3rd tab</span></div></div>
+     <div class="a" style="right:14px;top:0;padding:8px 14px;border-radius:12px;background:#111827;color:#fff;font-size:17px;font-weight:800">9 = last tab ↑</div>`, { plus: 'display:none' }),
+  'Jump straight to a tab <b>based on its position.</b>', `<span style="color:#FDE68A">Bonus:</span> <span class="mono" style="padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.14)">Ctrl + 9</span> or <span style="padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.14);font-family:DejaVu Sans">⌘ + 9</span> takes you to the last tab.`, '🎁');
+
+/* ---------- 6 ADDRESS BAR ---------- */
+page(4, 'SEARCH WITHOUT CLICKING <span>THE ADDRESS BAR</span>', os('Ctrl + L', '⌘ + L'),
+  browser(tab('🍳 Recipes', '#EA580C', 'R', 1), `<span style="background:#BFD6FF;padding:3px 4px;border-radius:4px;color:#111827">www.recipes.example.com/pasta</span>`,
+    `<div style="position:absolute;left:70px;right:70px;top:-8px;border-radius:20px;background:#fff;box-shadow:0 0 0 3px var(--ac),0 24px 40px -18px rgba(0,0,0,.35);overflow:hidden">
+      <div style="height:62px;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:24px;font-weight:700">🔍 best pasta recipe<span style="width:3px;height:28px;background:var(--ac)"></span><span class="k hot" style="--ks:.62;margin-left:auto">Enter ↵</span></div>
+      ${['best pasta recipe easy', 'best pasta recipe for kids', 'recipes.example.com'].map((t, k) => `<div style="padding:14px 22px;border-top:2px solid #F1F3F8;font-size:20px;font-weight:600;color:#475467">${k === 2 ? '🌐' : '🔍'} ${t}</div>`).join('')}</div>`,
+    { urlst: 'box-shadow:0 0 0 3px var(--ac);background:#fff' }),
+  '<b>Instantly highlight the address bar.</b>', 'Type a website address or search query and <b style="color:#FDBA74">press Enter.</b>', '⌨');
+
+/* ---------- 7 FIND ---------- */
+const mark = w => `<span style="background:#FDE68A;box-shadow:0 0 0 3px #FDE68A;border-radius:3px">${w}</span>`;
+page(5, 'FIND ANY WORD <span>ON A WEBPAGE</span>', os('Ctrl + F', '⌘ + F'),
+  browser(tab('📖 Long article', '#0D9488', 'A', 1), 'blog.example.com/complete-guide',
+    `<div style="font-size:27px;line-height:1.85;color:#98A2B3;font-weight:500;padding-top:56px">Choosing a good ${mark('budget')} starts with knowing your goals. Most teams set a monthly limit and review it every quarter. Before you plan, list your fixed costs, then decide on a ${`<span style="background:#F97316;color:#fff;box-shadow:0 0 0 3px #F97316;border-radius:3px">budget</span>`} for marketing and tools. A flexible ${mark('budget')} leaves room for surprises…</div>
+     <div class="pop" style="right:22px;top:-6px;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;font-size:21px;font-weight:700"><span>🔍 budget</span><span style="color:#667085;font-size:18px;margin-left:30px">2 / 12</span><span style="color:#98A2B3">⌃ ⌄ ✕</span></div>`),
+  'Looking for a specific word in a <b>long article or webpage?</b>', 'Search for it instantly instead of <b style="color:#5EEAD4">scrolling endlessly.</b>', '🔎');
+
+/* ---------- 8 BOOKMARK ---------- */
+page(6, 'SAVE A WEBSITE <span>FOR LATER</span>', os('Ctrl + D', '⌘ + D'),
+  browser(tab('🛠 Design tool', '#CA8A04', 'D', 1), 'tools.example.com/editor',
+    `${lines([70, 90, 60, 82, 74])}
+     <div class="pop" style="right:22px;top:-6px;width:430px;padding:20px 24px"><div style="font-size:23px;font-weight:900;margin-bottom:12px">⭐ Bookmark added</div>
+      <div style="font-size:16px;font-weight:800;color:#667085;letter-spacing:.08em">NAME</div><div style="padding:10px 14px;border-radius:10px;box-shadow:0 0 0 2px var(--line);font-size:19px;font-weight:600;margin:6px 0 10px">Design tool – Editor</div>
+      <div style="font-size:16px;font-weight:800;color:#667085;letter-spacing:.08em">FOLDER</div><div style="padding:10px 14px;border-radius:10px;box-shadow:0 0 0 2px var(--line);font-size:19px;font-weight:600;margin-top:6px">📁 Bookmarks bar</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px"><span style="padding:9px 22px;border-radius:12px;background:var(--ac);color:#fff;font-size:18px;font-weight:800">Done</span></div></div>`,
+    { starc: '★', star: 'color:var(--ac);font-size:34px;text-shadow:0 0 18px var(--ac)' }),
+  'Bookmark the current webpage so you can <b>find it again easily.</b>', 'Useful for <b style="color:#FDE68A">tools, articles</b> and <b style="color:#FDE68A">important resources.</b>', '🔖');
+
+/* ---------- 9 HISTORY ---------- */
+const hrow = (tm, ic, c, t, u, on) => `<div style="display:flex;align-items:center;gap:16px;padding:15px 14px;border-radius:14px;${on ? 'background:var(--acl);box-shadow:0 0 0 2.5px var(--ac)' : ''}"><span style="font-size:17px;font-weight:700;color:#98A2B3;width:76px">${tm}</span>${fav(c, ic)}<span style="font-size:23px;font-weight:700">${t}</span><span style="font-size:17px;color:#98A2B3;margin-left:auto">${u}</span></div>`;
+page(7, 'FIND A WEBSITE YOU <span>VISITED EARLIER</span>', os('Ctrl + H', '⌘ + Y'),
+  browser(tab('🕘 History', '#2563EB', 'H', 1), '<span style="color:#667085">Browser</span> › History',
+    `<div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:24px;background:#F1F3F8;font-size:19px;color:#98A2B3;font-weight:600;margin-bottom:14px">🔍 Search history</div>
+     <div style="font-size:16px;font-weight:800;letter-spacing:.12em;color:#667085;margin:4px 0 4px 14px">TODAY</div>${hrow('10:42', 'M', '#16A34A', 'Weekly meal plan', 'food.example.com')}
+     <div style="font-size:16px;font-weight:800;letter-spacing:.12em;color:#667085;margin:10px 0 4px 14px">YESTERDAY</div>${hrow('21:15', 'S', '#DC2626', 'Running shoes sale', '', 1)}${hrow('18:03', 'T', '#7C3AED', 'Travel checklist', 'trips.example.com')}
+     <div class="a" style="right:40px;top:188px;padding:6px 12px;border-radius:10px;background:var(--ac);color:#fff;font-size:16px;font-weight:800">Found it! ✓</div>`),
+  'Can’t remember the website you <b>visited yesterday?</b>', 'Open your browsing history and find it.', '🕘');
+
+/* ---------- 10 DOWNLOADS ---------- */
+const drow = (ic, bg, t, m, pr) => `<div style="display:flex;align-items:center;gap:18px;padding:14px 18px;border-radius:18px;box-shadow:0 0 0 2px var(--line);margin-bottom:12px"><span style="width:54px;height:54px;border-radius:14px;background:${bg};display:grid;place-items:center;font-size:17px;font-weight:900;color:#fff;flex:none">${ic}</span><div style="flex:1"><div style="font-size:21px;font-weight:800">${t}</div><div style="font-size:16px;font-weight:600;color:#98A2B3">${m}</div>${pr ? `<div style="height:8px;border-radius:4px;background:#EDF0F5;margin-top:8px"><i style="display:block;height:100%;width:${pr}%;border-radius:4px;background:var(--ac)"></i></div>` : ''}</div><span style="font-size:17px;font-weight:800;color:var(--ac)">${pr ? pr + '%' : 'Show in folder'}</span></div>`;
+page(8, 'FIND YOUR <span>DOWNLOADED FILES</span>', os('Ctrl + J', '⌘ + Shift + J', .9),
+  browser(tab('⬇ Downloads', '#16A34A', '↓', 1), '<span style="color:#667085">Browser</span> › Downloads',
+    `${drow('PDF', '#DC2626', 'invoice-december.pdf', '1.2 MB · Done')}${drow('IMG', '#2563EB', 'team-photo.jpg', '3.8 MB · Done')}${drow('ZIP', '#CA8A04', 'project-files.zip', '24 MB of 38 MB', 64)}`),
+  'Quickly access your downloaded <b>PDFs, images and other files.</b>', 'No need to search through Chrome’s menus.', '📂');
+
+/* ---------- 11 CLOSE TAB ---------- */
+page(9, 'CLOSE A TAB <span>INSTANTLY</span>', os('Ctrl + W', '⌘ + W'),
+  browser(tab(T1[0], T1[1], T1[2], 0) + `<div class="tab on" style="box-shadow:0 0 0 3px var(--ac);z-index:2;opacity:.55;transform:translateY(-8px) rotate(-3deg)">${fav(T3[1], T3[2])}${T3[0]}<span class="x" style="width:26px;height:26px;border-radius:13px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:900">✕</span></div>` + tab(T4[0], T4[1], T4[2], 0), 'music.example.com/playlist',
+    `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:28px">
+      <div style="width:200px;height:150px;border-radius:20px;background:repeating-linear-gradient(45deg,#FEE2E2 0 14px,#fff 14px 28px);box-shadow:0 0 0 3px var(--ac);display:grid;place-items:center;font-size:60px;color:var(--ac);font-weight:900;transform:scale(.92) rotate(-4deg);opacity:.85">✕</div>
+      <div style="font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.15">Gone in<br><span style="color:var(--ac)">one keypress.</span><div style="font-size:20px;font-weight:600;color:#667085;letter-spacing:0;margin-top:10px">🖱 No mouse needed</div></div></div>`),
+  'Close the current tab <b>without reaching for the mouse.</b>', 'Accidentally closed the wrong one? <b style="color:#FCA5A5">Use shortcut number 02!</b> <span style="font-weight:600;opacity:.75">(Ctrl/⌘ + Shift + T)</span>', '↺');
+
+/* ---------- 12 CLOSING ---------- */
+ST.push('--ac:#4F46E5;--acl:#E4E3FF');
+const ALL = [['New tab', 'Ctrl + T', '⌘ + T'], ['Reopen closed tab', 'Ctrl + Shift + T', '⌘ + Shift + T'], ['Next tab', 'Ctrl + Tab', '⌘ + Option + →'], ['Go to tab 1–8', 'Ctrl + 1…8', '⌘ + 1…8'], ['Address bar', 'Ctrl + L', '⌘ + L'], ['Find on page', 'Ctrl + F', '⌘ + F'], ['Bookmark page', 'Ctrl + D', '⌘ + D'], ['History', 'Ctrl + H', '⌘ + Y'], ['Downloads', 'Ctrl + J', '⌘ + Shift + J'], ['Close tab', 'Ctrl + W', '⌘ + W']];
+const pill = s => `<span style="display:inline-block;padding:5px 11px;border-radius:9px;background:#F1F3F8;box-shadow:0 2px 0 #D3D9E3;font-size:18px;font-weight:800;white-space:nowrap;font-family:Inter,'DejaVu Sans'">${s}</span>`;
+S.push(`<div class="a" style="inset:0;background:radial-gradient(100% 70% at 85% 5%,#3B32B5 0%,#141A3A 50%,#0A0E1F 100%)"></div>
+<div class="a" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:54px 54px"></div>
+${hdr(12, true)}
+<div class="a" style="left:60px;right:60px;top:140px;color:#fff;font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.96">WORK SMARTER.<br><span style="background:linear-gradient(90deg,#8DA2FF,#C084FC);-webkit-background-clip:text;color:transparent">CLICK LESS.</span></div>
+<div class="a" style="left:64px;right:64px;top:328px;font-size:26px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.4">You don’t need to remember all 10 today.<br><b style="color:#fff">Start using 2 or 3 shortcuts and make them a habit.</b></div>
+<div class="a" style="left:64px;right:64px;top:436px;border-radius:28px;background:#fff;padding:18px 24px 10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
+  <div style="display:flex;font-size:16px;font-weight:800;letter-spacing:.12em;color:#667085;padding:0 8px 10px;border-bottom:2px solid #EEF0F4"><span style="flex:1">CHEAT SHEET</span><span style="width:250px">WINDOWS / LINUX</span><span style="width:240px">MAC</span></div>
+  ${ALL.map(([n, w, m], k) => `<div style="display:flex;align-items:center;padding:12px 8px;border-bottom:${k < 9 ? '1.5px solid #F1F3F8' : '0'}"><span style="flex:1;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800"><b style="width:34px;height:34px;border-radius:10px;background:${AC[k]};color:#fff;display:grid;place-items:center;font-size:15px">${String(k + 1).padStart(2, '0')}</b>${n}</span><span style="width:250px">${pill(w)}</span><span style="width:240px">${pill(m)}</span></div>`).join('')}</div>
+<div class="a" style="left:64px;right:64px;top:1128px;display:flex;align-items:center;gap:20px;padding:18px 28px;border-radius:24px;background:#FDE68A;color:#111827;font-size:30px;font-weight:900">🔖 SAVE THIS CHEAT SHEET FOR LATER.</div>
+<div class="a" style="left:64px;right:64px;top:1230px;display:flex;align-items:center;gap:18px;color:#fff"><img src="${LG}" style="width:64px;height:64px;border-radius:18px"><div style="font-size:24px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.85)">Follow <b style="color:#fff">@helioslabs.in</b><br>for more useful tech tips.</div><span style="margin-left:auto;padding:10px 18px;border-radius:20px;border:1.5px solid rgba(255,255,255,.4);font-size:18px;font-weight:700;color:rgba(255,255,255,.75)">Made by HeliosLabs</span></div>`);
+
+document.write(S.map((s, i) => `<div class="slide" id="s${i + 1}" style="${ST[i]}">${s}</div>`).join(''));
+</script></body></html>
