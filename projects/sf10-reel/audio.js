@@ -3,7 +3,12 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
 const P = { HOOK: 0, PROB: 8.5, SOL: 38.3, BRAND: 54.1, END: 73.8 };
 const CUTS = [8.5, 18.9, 28.7, 38.3, 49.7, 54.1, 66.0, 70.9];
 const SFX = [
-  ...CUTS.map(t => ['swish', t - 0.05, 0]),
+  ...CUTS.map(t => ['whoosh', t - 0.42, 0]), ...CUTS.map(t => ['whoosh', t + 0.08, 0]), ...CUTS.map(t => ['pop', t - 0.05, 0]),
+  ['swish', 0.25, -0.5], ...[0, 1, 2, 3].map(k => ['tick', 0.8 + k * 0.12, (k - 1.5) * 0.4]),
+  ...Array.from({ length: 9 }, (_, k) => ['swish', 13.3 + k * 0.55 - 0.4, -0.3]), ['error', 16.65, 0.3],
+  ['slam', 27.6, 0], ...[0, 1, 2, 3, 4, 5].map(k => ['sparkle', 29.4 + k * 0.4, (k % 3 - 1) * 0.5]),
+  ['whoosh', 38.5, 0.3], ['notif', 50.5, 0.4], ['notif', 51.3, 0.4], ['notif', 52.1, 0.4], ['rise', 55.6, 0], ['shimmer', 56.3, 0],
+  ...[0, 1, 2, 3, 4, 5, 6].map(k => ['pop', 67.6 + k * 0.45, 0.4]), ['sparkle', 72.05, 0.3],
   ['whoosh', 1.7, 0], ['ding', 2.0, 0, 86], ['whoosh', 3.35, 0],                                          // brand tag, Instagram profile
   ...[0, 1, 2, 3, 4, 5].map(k => ['pop', 4.32 + k * 0.2, (k % 3 - 1) * 0.4]),                             // posts
   ['counter', 6.9, 0.3, 14, 1.2], ...[6.9, 7.2, 7.5].map(t => ['sparkle', t, 0.4]),                       // followers climb
