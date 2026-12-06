@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Inter',sans-serif;color:#121A2B}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(180deg,#F5F2FF 0%,#FBF8F2 60%,#F3EEE4 100%)}
+.a{position:absolute}.mono{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div class="slide" id="s1"></div>
+<script>
+const LG='data:image/png;base64,HELIOSB64';
+const ST=[['📱','Mobile','#2563EB'],['📝','Forms','#D9467A'],['🔍','Search Console','#0E9F6E'],['📊','Analytics','#F08C1A'],['⚡','Speed','#7C3AED'],['🛡️','Security','#0EA5B7'],['🏷️','SEO','#16A34A']];
+document.getElementById('s1').innerHTML=`
+<div class="a" style="inset:0;background-image:radial-gradient(rgba(90,23,230,.16) 1.6px,transparent 1.7px);background-size:32px 32px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)"></div>
+<div class="a" style="right:-220px;top:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 65%)"></div>
+<div class="a" style="left:-260px;top:760px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.18),transparent 65%)"></div>
+<div class="a" style="left:60px;right:60px;top:48px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800"><img src="${LG}" style="width:52px;height:52px;border-radius:15px">HeliosLabs<span style="margin-left:auto;font-size:19px;font-weight:800;letter-spacing:.08em;padding:9px 18px;border-radius:30px;border:2px solid #121A2B;opacity:.75">01 / 09</span></div>
+
+<!-- hero browser -->
+<div class="a" style="left:50px;right:50px;top:140px;height:690px;border-radius:34px;background:#fff;box-shadow:0 0 0 2px #E6E1F2,0 60px 100px -50px rgba(60,30,140,.45);overflow:hidden">
+  <div style="height:76px;display:flex;align-items:center;gap:12px;padding:0 26px;background:#F4F2F9;border-bottom:2px solid #ECE8F5">
+    ${['#FF5F57','#FEBC2E','#28C840'].map(c=>`<i style="width:16px;height:16px;border-radius:8px;background:${c};display:block"></i>`).join('')}
+    <div class="mono" style="margin-left:16px;flex:1;height:46px;border-radius:23px;background:#fff;box-shadow:0 0 0 2px #E6E1F2;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:21px">🔒 yourwebsite.com<span style="margin-left:auto;font-family:Inter;display:flex;align-items:center;gap:9px;padding:6px 14px;border-radius:14px;background:#DCFCE7;color:#15803D;font-size:17px;font-weight:900;letter-spacing:.1em"><i style="width:11px;height:11px;border-radius:6px;background:#22C55E;display:block;box-shadow:0 0 0 5px rgba(34,197,94,.25)"></i>LIVE</span></div>
+  </div>
+  <div style="padding:46px 50px 0;position:relative">
+    <div style="display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:24px;background:#EEE7FF;color:#5A17E6;font-size:19px;font-weight:800;letter-spacing:.14em">✅ POST-LAUNCH CHECKLIST</div>
+    <div style="margin-top:28px;font-weight:900;letter-spacing:-.055em;line-height:.95">
+      <div style="font-size:98px">YOUR WEBSITE<br>IS <span style="position:relative;color:#16A34A">LIVE.<svg style="position:absolute;left:-6px;bottom:-14px" width="290" height="26"><path d="M4 18 C 80 4, 190 4, 284 14" stroke="#22C55E" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span></div>
+      <div style="display:flex;align-items:center;gap:26px;margin-top:44px">
+        <span style="width:190px;height:190px;border-radius:50%;background:linear-gradient(140deg,#7C3AED,#5A17E6 55%,#3B0FA8);color:#fff;display:grid;place-items:center;font-size:150px;line-height:1;box-shadow:0 30px 50px -20px rgba(90,23,230,.7);flex:none;padding-bottom:10px">7</span>
+        <div><div style="font-size:60px;color:#7C6BA8;letter-spacing:-.04em">NOW DO THESE</div><div style="font-size:120px;line-height:.9">THINGS.</div></div></div>
+    </div>
+    <div class="a" style="right:50px;top:30px;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:20px;background:#121A2B;color:#fff;font-size:21px;font-weight:800;box-shadow:0 24px 40px -18px rgba(0,0,0,.5);transform:rotate(3deg)"><span style="width:40px;height:40px;border-radius:20px;background:#22C55E;display:grid;place-items:center;font-size:22px">✓</span><div>Published<div style="font-size:15px;font-weight:600;opacity:.65">just now</div></div></div>
+    <div class="a" style="right:90px;top:330px;font-size:80px;transform:rotate(-12deg)">🎉</div>
+  </div>
+</div>
+
+<!-- 7 step tiles -->
+<div class="a" style="left:50px;right:50px;top:870px;display:flex;gap:10px">
+${ST.map(([e,t,c],i)=>`<div style="flex:1;height:210px;border-radius:24px;background:#fff;box-shadow:0 0 0 2px #E9E4DA,0 20px 30px -22px rgba(0,0,0,.35);padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden">
+  <i style="position:absolute;left:0;right:0;top:0;height:6px;background:${c};display:block"></i>
+  <span style="font-size:15px;font-weight:900;color:${c};letter-spacing:.06em">0${i+1}</span>
+  <span style="font-size:56px;margin:12px 0 8px">${e}</span>
+  <span style="font-size:${t.length>8?16:19}px;font-weight:800;text-align:center;line-height:1.15">${t}</span>
+  <span style="position:absolute;bottom:12px;width:22px;height:22px;border-radius:7px;border:3px solid ${c}"></span></div>`).join('')}
+</div>
+<div class="a" style="left:50px;top:1110px;font-size:17px;font-weight:800;letter-spacing:.14em;color:#8A8296">SWIPE THROUGH ALL 7 STEPS</div>
+
+<div class="a" style="left:60px;bottom:58px;font-size:27px;font-weight:600;color:#4B4558;line-height:1.35">Launching your website is<br><b style="color:#121A2B">just the beginning.</b></div>
+<div class="a" style="right:50px;bottom:50px;display:flex;align-items:center;gap:18px;padding:20px 30px;border-radius:40px;background:#5A17E6;color:#fff;font-size:27px;font-weight:900;box-shadow:0 20px 40px -16px rgba(90,23,230,.7)">Don’t skip these steps <span style="width:46px;height:46px;border-radius:23px;background:#fff;color:#5A17E6;display:grid;place-items:center">→</span></div>`;
+</script></body></html>
